@@ -2,6 +2,8 @@ import { FileSource } from "@univerjs-pro/collaboration-file-service";
 import { CollabError, UnitSnapshotMaterializer } from "@univerjs-pro/collaboration-service";
 import { importBufferToSnapshot, type BufferImportOptions } from "@univerjs-pro/exchange-node";
 import { UniverType } from "@univerjs/protocol";
+import { XMLParser } from "fast-xml-parser";
+import { strFromU8, unzipSync } from "fflate";
 import { describe, expect, it, vi } from "vitest";
 import { ExchangeFiles } from "../src/files.js";
 import { decodeSnapshotJson, encodeSnapshotJson } from "../src/snapshot-json.js";
@@ -11,6 +13,46 @@ import { alice, createHost, fixture, listFiles, readStoredFile, settle, storeFil
 // an HttpExport file. A successful export uses the machine's monthly export quota (10 per month on Free),
 // so export cases are skipped unless EXCHANGE_REAL_EXPORT=1 is set.
 const realExport = process.env.EXCHANGE_REAL_EXPORT === "1";
+
+interface XlsxCellXml {
+  "@_r": string;
+  "@_cm"?: string;
+  f?: string | { "@_t"?: string; "@_ref"?: string; "#text"?: string };
+  v?: string;
+}
+
+function readXlsxXml(bytes: Uint8Array): {
+  cells: Map<string, XlsxCellXml>;
+  metadataTypes: Array<{ "@_name"?: string }>;
+} {
+  const entries = unzipSync(bytes);
+  const sheetBytes = entries["xl/worksheets/sheet1.xml"];
+  if (!sheetBytes) throw new Error("exported XLSX is missing xl/worksheets/sheet1.xml");
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    parseTagValue: false,
+    isArray: (name) => name === "row" || name === "c" || name === "metadataType",
+  });
+  const sheet = parser.parse(strFromU8(sheetBytes)) as {
+    worksheet?: { sheetData?: { row?: Array<{ c?: XlsxCellXml[] }> } };
+  };
+  const cells = new Map<string, XlsxCellXml>();
+  for (const row of sheet.worksheet?.sheetData?.row ?? []) {
+    for (const cell of row.c ?? []) {
+      cells.set(cell["@_r"], cell);
+    }
+  }
+  const metadataBytes = entries["xl/metadata.xml"];
+  const metadata = metadataBytes
+    ? (parser.parse(strFromU8(metadataBytes)) as {
+        metadata?: { metadataTypes?: { metadataType?: Array<{ "@_name"?: string }> } };
+      })
+    : undefined;
+  return {
+    cells,
+    metadataTypes: metadata?.metadata?.metadataTypes?.metadataType ?? [],
+  };
+}
 
 async function importUnit(host: ReturnType<typeof createHost>, name: string, type: UniverType): Promise<string> {
   const fileID = await storeFile(host.fileService, await fixture(name), name);
@@ -161,6 +203,150 @@ describe.skipIf(!realExport)("export", () => {
     if (task.status !== "done" || task.kind !== "export") throw new Error("export failed");
     expect(await host.fileService.getFile(task.result.fileID, alice)).toMatchObject({ contentType: "text/csv; charset=utf-8" });
   });
+
+  it("exports dynamic array formulas before, at, and after an auto-snapshot", async () => {
+    const host = createHost({
+      snapshotPolicy: { shouldCreate: ({ revisionsSinceLastSnapshot }) => revisionsSinceLastSnapshot >= 2 },
+    });
+    const unitID = "array-spill-export";
+    const ctx = { userID: alice.userID, memberID: alice.userID };
+
+    // Start from an empty Sheet snapshot; formulas and edits arrive solely through changesets.
+    await host.collabService.createUnitFromData(
+      {
+        type: UniverType.UNIVER_SHEET,
+        data: {
+          id: unitID,
+          name: "Array Spill Export",
+          rev: 1,
+          appVersion: "1.0.3",
+          locale: "enUS",
+          styles: {},
+          sheetOrder: ["s1"],
+          sheets: {
+            s1: { id: "s1", name: "Sheet1", rowCount: 20, columnCount: 10, cellData: {} },
+          },
+        },
+      } as never,
+      ctx
+    );
+
+    const commit = async (baseRev: number, cellValue: Record<number, Record<number, unknown>>) => {
+      const committed = await host.collabService.submitChangeset(
+        {
+          changeset: {
+            unitID,
+            type: UniverType.UNIVER_SHEET,
+            baseRev,
+            revision: baseRev + 1,
+            sid: unitID,
+            reqId: baseRev,
+            userID: ctx.userID,
+            memberID: ctx.memberID,
+            mutations: [
+              {
+                id: "sheet.mutation.set-range-values",
+                data: JSON.stringify({ unitId: unitID, subUnitId: "s1", cellValue }),
+              },
+            ],
+          },
+        },
+        ctx
+      );
+      expect(committed.status).toBe("committed");
+    };
+
+    const expectDynamicArrayExport = async (count: number) => {
+      const xlsxTask = await settle(
+        host.service,
+        await host.service.createExportTask({ type: UniverType.UNIVER_SHEET, unitID, format: "xlsx" }, alice)
+      );
+      if (xlsxTask.status !== "done" || xlsxTask.kind !== "export") {
+        throw new Error(`xlsx export failed: ${String((xlsxTask as { error?: unknown }).error)}`);
+      }
+      const xlsxBytes = await readStoredFile(host.fileService, xlsxTask.result.fileID);
+      // Inspect the exported OOXML directly (independent of exchange-node's importer) to verify
+      // dynamic array metadata and cached spill values written into xl/worksheets/sheet1.xml.
+      const { cells, metadataTypes } = readXlsxXml(xlsxBytes);
+      expect(Number(cells.get("A1")?.v)).toBe(count);
+      expect(Number(cells.get("B1")?.v)).toBe(count * 10);
+      expect(cells.get("C1")).toMatchObject({
+        "@_r": "C1",
+        "@_cm": "1",
+        f: { "@_t": "array", "@_ref": `C1:C${count}` },
+      });
+      const c1Formula = cells.get("C1")?.f;
+      expect(typeof c1Formula === "object" ? c1Formula["#text"] : c1Formula).toContain("SEQUENCE(A1)");
+      for (let row = 1; row <= count; row += 1) {
+        expect(Number(cells.get(`C${row}`)?.v)).toBe(row);
+      }
+      for (let row = count + 1; row <= 4; row += 1) {
+        expect(cells.get(`C${row}`)).toBeUndefined();
+      }
+      expect(metadataTypes).toContainEqual(expect.objectContaining({ "@_name": "XLDAPR" }));
+
+      const csvTask = await settle(
+        host.service,
+        await host.service.createExportTask(
+          { type: UniverType.UNIVER_SHEET, unitID, format: "csv", options: { sheet: { csv: { sheetId: "s1" } } } },
+          alice
+        )
+      );
+      if (csvTask.status !== "done" || csvTask.kind !== "export") {
+        throw new Error(`csv export failed: ${String((csvTask as { error?: unknown }).error)}`);
+      }
+      const csvText = (await readStoredFile(host.fileService, csvTask.result.fileID)).toString("utf8");
+      const rows = csvText
+        .trim()
+        .split(/\r?\n/u)
+        .map((line) => line.split(",").map((cell) => (cell === "" ? "" : Number(cell))))
+        .filter((row) => row.some((cell) => cell !== ""));
+      const expectedRows = Array.from({ length: count }, (_, index) =>
+        index === 0 ? [count, count * 10, 1] : ["", "", index + 1]
+      );
+      expect(rows).toEqual(expectedRows);
+    };
+
+    // 1. Before auto-snapshot (rev 2, revisionsSinceLastSnapshot = 1 < 2):
+    //    export materializes 1 changeset on top of the empty initial snapshot.
+    await commit(1, { 0: { 0: { v: 3 }, 1: { f: "=A1*10" }, 2: { f: "=SEQUENCE(A1)" } } });
+    const beforeAutoSnapshot = await host.collabService.getUnitLoadDataWithBlocks(
+      { unitID, type: UniverType.UNIVER_SHEET, revision: 0 },
+      ctx
+    );
+    expect(beforeAutoSnapshot.snapshot.rev).toBe(1);
+    expect(beforeAutoSnapshot.changesets).toHaveLength(1);
+    await expectDynamicArrayExport(3);
+
+    // 2. Right at auto-snapshot (rev 3, revisionsSinceLastSnapshot = 2 >= 2):
+    //    wait until the persisted auto-snapshot (which intentionally omits spill values) lands,
+    //    so export takes the changesets.length === 0 fast-path directly from that snapshot.
+    await commit(2, { 0: { 0: { v: 4 } } });
+    await vi.waitFor(
+      async () => {
+        const atAutoSnapshot = await host.collabService.getUnitLoadDataWithBlocks(
+          { unitID, type: UniverType.UNIVER_SHEET, revision: 0 },
+          ctx
+        );
+        expect(atAutoSnapshot.snapshot.rev).toBe(3);
+        expect(atAutoSnapshot.changesets).toHaveLength(0);
+      },
+      { timeout: 10_000 }
+    );
+    await expectDynamicArrayExport(4);
+
+    // 3. After auto-snapshot (rev 4, revisionsSinceLastSnapshot = 1 < 2):
+    //    shrink SEQUENCE(A1) from 4 to 2 via a changeset replayed on top of the rev-3 auto-snapshot,
+    //    verifying recalculated spills and absence of stale C3/C4 cells.
+    await commit(3, { 0: { 0: { v: 2 } } });
+    const afterAutoSnapshot = await host.collabService.getUnitLoadDataWithBlocks(
+      { unitID, type: UniverType.UNIVER_SHEET, revision: 0 },
+      ctx
+    );
+    expect(afterAutoSnapshot.snapshot.rev).toBe(3);
+    expect(afterAutoSnapshot.changesets).toHaveLength(1);
+    await expectDynamicArrayExport(2);
+  }, 60_000);
 
   // These two cases build the snapshot through files.store without the Runtime, so files.load and the
   // exchange-node attachment check are exercised for real.

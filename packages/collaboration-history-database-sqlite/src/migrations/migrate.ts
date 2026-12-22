@@ -4,12 +4,14 @@ import { HISTORY_SCHEMA_COMPONENT, HISTORY_SCHEMA_VERSION } from "../schema.js";
 import { readComponentVersion } from "./shared.js";
 import { migrateSQLiteHistoryV1ToV2 } from "./v1-to-v2.js";
 
+/** @public */
 export interface SQLiteHistoryMigrationOptions {
   readonly filename: string;
   /** Where the backup is written before any change. Defaults to `<filename>.history-v<from>.backup`. */
   readonly backupFilename?: string;
 }
 
+/** @public */
 export interface SQLiteHistoryMigrationResult {
   /** History schema version found in the file. */
   readonly from: number;
@@ -26,6 +28,7 @@ const STEPS: readonly ((options: { readonly filename: string }) => Promise<void>
  * Brings a database to the history schema version this package writes. The file is backed up first,
  * then every missing step runs in its own transaction. Run the core migration of a shared file
  * before this one. Stop writers before calling.
+ * @public
  */
 export async function migrateSQLiteHistory(options: SQLiteHistoryMigrationOptions): Promise<SQLiteHistoryMigrationResult> {
   const from = readHistoryVersion(options.filename);

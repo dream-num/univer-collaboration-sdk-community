@@ -48,7 +48,6 @@ const imported = await importBufferToSnapshot(bytes, {
   format: ExchangeFormat.XLSX,
   fileName,
   unitId: unitID,
-  formulaCalculation: FormulaCalculationMode.FORCED,
   files: { store: storeEmbeddedFile },
 });
 
@@ -76,14 +75,11 @@ const head =
 const xlsx = await exportSnapshotToBuffer(head, {
   type: UniverInstanceType.UNIVER_SHEET,
   format: ExchangeFormat.XLSX,
-  // Already calculated: by the import, by the collaboration Service when it saved the snapshot,
-  // or by `materializeSnapshot`. Calculating again here is not needed.
-  formulaCalculation: FormulaCalculationMode.NO,
   files: { load: loadEmbeddedFile },
 });
 ```
 
-The `files.store` and `files.load` callbacks can use the SDK’s [File Service](../collaboration-file-service/README.md) or your application’s own storage to save and retrieve images and attachments.
+The `files.store` and `files.load` callbacks can use `@univerjs-pro/collaboration-file-service` or your application’s own storage to save and retrieve images and attachments.
 
 The rest of this Service handles what surrounds those calls:
 
@@ -108,7 +104,7 @@ The rest of this Service handles what surrounds those calls:
 
 The name of the uploaded file decides the import format. Board is rejected.
 
-Sheet formulas are calculated on import, not on export. An XLSX import recalculates every formula; XLS, CSV and TSV imports do not yet. An export writes the results the snapshot holds, so a formula without a result is exported without a value.
+Sheet formulas are recalculated by `@univerjs-pro/exchange-node`'s default `FormulaCalculationMode.FORCED` on XLSX import and on Sheet export (XLSX, CSV, TSV), ensuring exported files contain complete calculated results including dynamic array spill values that collaboration snapshots omit. XLS, CSV and TSV imports do not yet accept `formulaCalculation`.
 
 A `unitID` export uses the latest stored snapshot as it is when no changeset follows it, and replays the changesets and recalculates otherwise.
 

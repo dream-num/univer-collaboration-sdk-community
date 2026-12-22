@@ -85,6 +85,7 @@ interface SchemaVersionRow {
   readonly version: number;
 }
 
+/** @public */
 export interface SQLiteWorktreeDatabaseAdapterOptions {
   /** SQLite filename or `:memory:`. The parent directory must already exist. */
   readonly filename: string;

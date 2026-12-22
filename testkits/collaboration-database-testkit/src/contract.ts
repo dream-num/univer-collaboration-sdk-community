@@ -484,6 +484,31 @@ export function databaseAdapterContract(
       await expect(adapter.getSheetBlock(context, unitID, second.id)).resolves.toEqual(second);
     });
 
+    it("does not return a sheet block belonging to another unit", async () => {
+      const context = createDatabaseContext();
+      const type = UniverType.UNIVER_SHEET;
+      const firstUnitID = "unit-block-scope-a";
+      const secondUnitID = "unit-block-scope-b";
+      const firstBlock = createSheetBlock("block-unit-a", 1);
+      const secondBlock = createSheetBlock("block-unit-b", 2);
+
+      await adapter.createUnit(context, {
+        record: createUnitRecord(firstUnitID, type),
+        snapshot: createSnapshot(firstUnitID, type, 1),
+        sheetBlocks: [firstBlock],
+      });
+      await adapter.createUnit(context, {
+        record: createUnitRecord(secondUnitID, type),
+        snapshot: createSnapshot(secondUnitID, type, 1),
+        sheetBlocks: [secondBlock],
+      });
+
+      await expect(adapter.getSheetBlock(context, firstUnitID, firstBlock.id)).resolves.toEqual(firstBlock);
+      await expect(adapter.getSheetBlock(context, secondUnitID, secondBlock.id)).resolves.toEqual(secondBlock);
+      await expect(adapter.getSheetBlock(context, firstUnitID, secondBlock.id)).resolves.toBeNull();
+      await expect(adapter.getSheetBlock(context, secondUnitID, firstBlock.id)).resolves.toBeNull();
+    });
+
     it("reports revision-mismatch for stale and ahead revisions without changing the unit", async () => {
       const context = createDatabaseContext();
       const unitID = "unit-revision-mismatch";

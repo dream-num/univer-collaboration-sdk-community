@@ -26,6 +26,7 @@ interface HistoryRow {
   readonly additional_fields: string | null;
 }
 
+/** @public */
 export interface SQLiteHistoryDatabaseAdapterOptions {
   /** SQLite filename or `:memory:`. The parent directory must already exist. */
   readonly filename: string;
@@ -39,6 +40,7 @@ export interface SQLiteHistoryDatabaseAdapterOptions {
  *
  * The constructor initializes an empty database and rejects a database whose history schema
  * version differs from the one this adapter writes; migrations are always explicit.
+ * @public
  */
 export class SQLiteHistoryDatabaseAdapter implements IHistoryDatabaseAdapter {
   private readonly _database: Database.Database;

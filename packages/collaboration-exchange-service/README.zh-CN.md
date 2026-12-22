@@ -48,7 +48,6 @@ const imported = await importBufferToSnapshot(bytes, {
   format: ExchangeFormat.XLSX,
   fileName,
   unitId: unitID,
-  formulaCalculation: FormulaCalculationMode.FORCED,
   files: { store: storeEmbeddedFile },
 });
 
@@ -76,13 +75,11 @@ const head =
 const xlsx = await exportSnapshotToBuffer(head, {
   type: UniverInstanceType.UNIVER_SHEET,
   format: ExchangeFormat.XLSX,
-  // 快照已经算过：导入时、协同 Service 保存快照时，或 `materializeSnapshot` 中。这里不需要再计算。
-  formulaCalculation: FormulaCalculationMode.NO,
   files: { load: loadEmbeddedFile },
 });
 ```
 
-示例中的 `files.store` 和 `files.load` 可以用 SDK 的 [File Service](../collaboration-file-service/README.zh-CN.md) 存取图片和附件，也可以对接应用自己的文件存储。
+示例中的 `files.store` 和 `files.load` 可以用 `@univerjs-pro/collaboration-file-service` 存取图片和附件，也可以对接应用自己的文件存储。
 
 本 Service 的其余部分处理这两段调用周边的事情：
 
@@ -107,7 +104,7 @@ const xlsx = await exportSnapshotToBuffer(head, {
 
 导入格式由上传文件的文件名决定。Board 会被拒绝。
 
-Sheet 的公式在导入时计算，导出时不计算。XLSX 导入重算全部公式；XLS、CSV、TSV 导入暂不重算。导出按快照中已有的结果写出，没有结果的公式导出后没有值。
+Sheet 的公式在 XLSX 导入和 Sheet 导出（XLSX、CSV、TSV）时均沿用 `@univerjs-pro/exchange-node` 默认的 `FormulaCalculationMode.FORCED` 重算，确保导出的文件包含完整计算结果（包括协同快照刻意省略的动态数组溢出值）。XLS、CSV、TSV 导入暂不接受 `formulaCalculation`。
 
 按 `unitID` 导出时，最近一次快照之后没有 changeset 就直接使用该快照，否则回放这些 changeset 并重新计算。
 

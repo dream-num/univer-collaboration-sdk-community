@@ -33,6 +33,7 @@ interface PayloadRow {
   readonly payload: ArrayBuffer | Buffer;
 }
 
+/** @public */
 export interface SQLiteDatabaseAdapterOptions {
   /** SQLite filename or `:memory:`. The parent directory must already exist. */
   readonly filename: string;
@@ -46,6 +47,7 @@ export interface SQLiteDatabaseAdapterOptions {
  *
  * The constructor initializes an empty database and rejects a database whose core schema
  * version differs from the one this adapter writes; migrations are always explicit.
+ * @public
  */
 export class SQLiteDatabaseAdapter implements IDatabaseAdapter {
   private readonly _database: Database.Database;
