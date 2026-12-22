@@ -96,3 +96,18 @@ client.destroy();
 ## S3 兼容服务
 
 按所用服务配置 client：endpoint、region 和寻址方式。部分服务会拒绝新版 SDK 默认附加的请求校验和；对这类服务，在 client 上把 `requestChecksumCalculation` 和 `responseChecksumValidation` 设为 `'WHEN_REQUIRED'`。
+
+## 大块上传时复用 HTTPS 连接
+
+在 Node.js 中，单次 PUT 的请求体达到 2 MiB 时，AWS SDK for JavaScript v3 默认会加上 `Expect: 100-continue`。客户端先发送请求头，让服务端有机会在上传 block 前拒绝请求。如果服务端回复 `100 Continue`，客户端就继续发送正文。默认的 Node HTTP 处理器会为每个带此请求头的请求单独建连。[Smithy 对设计原因的说明](https://github.com/smithy-lang/smithy-typescript/pull/1754)
+
+如果应用频繁上传大块，并且可以直接发送正文，可以在传给 Adapter 的 `S3Client` 上关闭这个请求头，让上传复用连接池中的连接。
+
+```ts
+const client = new S3Client({
+  region: process.env.S3_REGION,
+  expectContinueHeader: false,
+});
+```
+
+也可以只为更大的上传保留这一步。例如，设置 `expectContinueHeader: 8 * 1024 * 1024` 后，单次 PUT 的请求体达到 8 MiB 时才会添加该请求头。
