@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { MemoryDatabaseAdapter } from "@univerjs-pro/collaboration-database-memory";
 import { MemoryFileBlobStore, MemoryFileDatabaseAdapter } from "@univerjs-pro/collaboration-file-memory";
 import { FileSource, UniverFileService, type FileContent } from "@univerjs-pro/collaboration-file-service";
-import { UniverCollabService, type CollabContext, type ILogger } from "@univerjs-pro/collaboration-service";
+import { UniverCollabService, type CollabContext, type ILogger, type SnapshotPolicy } from "@univerjs-pro/collaboration-service";
 import { afterEach, vi } from "vitest";
 import {
   UniverExchangeService,
@@ -31,11 +31,13 @@ export function createHost(
     collabService?: IExchangeCollabService;
     fileService?: UniverExchangeServiceOptions["fileService"];
     runtime?: UniverExchangeServiceOptions["runtime"];
+    snapshotPolicy?: SnapshotPolicy | false;
   } = {}
 ): TestHost {
   const collabService = new UniverCollabService({
     dbAdapter: new MemoryDatabaseAdapter(),
     runtime: { execution: { mode: "in-process" } },
+    ...(overrides.snapshotPolicy !== undefined ? { snapshotPolicy: overrides.snapshotPolicy } : {}),
   });
   const fileService = new UniverFileService({
     database: new MemoryFileDatabaseAdapter(),

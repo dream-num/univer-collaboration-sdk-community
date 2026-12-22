@@ -150,20 +150,12 @@ describe("createImportTask", () => {
     );
   });
 
-  it("recalculates every formula of an XLSX Sheet import", async () => {
-    const { service, fileService } = createHost();
-    const fileID = await storeFile(fileService, Buffer.from("x"), "a.xlsx");
-
-    await settle(service, await service.createImportTask({ type: UniverType.UNIVER_SHEET, outputType: 1, fileID }, alice));
-
-    expect(importMock.mock.lastCall![1]).toMatchObject({ format: "xlsx", formulaCalculation: "forced" });
-  });
-
   it.each([
+    ["an XLSX Sheet", UniverType.UNIVER_SHEET, "a.xlsx"],
     ["an XLS Sheet", UniverType.UNIVER_SHEET, "a.xls"],
     ["a CSV Sheet", UniverType.UNIVER_SHEET, "a.csv"],
     ["an XLSX Base", UniverType.UNIVER_BASE, "a.xlsx"],
-  ])("does not pass formulaCalculation to the import of %s", async (_case, type, name) => {
+  ])("omits formulaCalculation on %s import to use exchange-node defaults", async (_case, type, name) => {
     const { service, fileService } = createHost();
     const fileID = await storeFile(fileService, Buffer.from("x"), name);
 
@@ -445,13 +437,13 @@ describe("createExportTask", () => {
   it.each([
     ["xlsx", {}],
     ["csv", { options: { sheet: { csv: { sheetId: "s1" } } } }],
-  ])("does not calculate formulas in a Sheet %s export", async (format, extra) => {
+  ])("omits formulaCalculation in a Sheet %s export to use exchange-node's FORCED default", async (format, extra) => {
     const host = createHost();
     const unitID = await createSheetUnit(host);
 
     await settle(host.service, await host.service.createExportTask({ type: UniverType.UNIVER_SHEET, unitID, format, ...extra }, alice));
 
-    expect(exportMock.mock.lastCall![1]).toMatchObject({ formulaCalculation: "no" });
+    expect(exportMock.mock.lastCall![1]).not.toHaveProperty("formulaCalculation");
   });
 
   it("exports the stored snapshot without materializing it when no changeset follows it", async () => {
@@ -572,7 +564,7 @@ describe("createExportTask", () => {
         alice
       )
     );
-    expect(exportMock.mock.lastCall![1]).toEqual({ type: UniverType.UNIVER_SHEET, format: "tsv", formulaCalculation: "no", csv: { worksheetId: "s1" } });
+    expect(exportMock.mock.lastCall![1]).toEqual({ type: UniverType.UNIVER_SHEET, format: "tsv", csv: { worksheetId: "s1" } });
   });
 
   it("decodes a jsonID upload, shows the snapshot to export middleware and deletes the upload", async () => {

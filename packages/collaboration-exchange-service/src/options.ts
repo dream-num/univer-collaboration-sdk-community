@@ -4,7 +4,6 @@ import {
   BaseImportMode,
   DocxCompatibilityMode,
   ExchangeFormat,
-  FormulaCalculationMode,
   type IImportedFile,
   type IImportFilesOptions,
 } from "@univerjs-pro/exchange-node";
@@ -45,11 +44,9 @@ export function toImportOptions(type: UniverType, format: ExchangeFormat, option
     const sheet = optionalObject(root?.sheet, "options.sheet");
     assign(result, "minSheetRowCount", optionalCount(sheet?.minSheetRowCount, "options.sheet.minSheetRowCount"));
     assign(result, "minSheetColumnCount", optionalCount(sheet?.minSheetColumnCount, "options.sheet.minSheetColumnCount"));
-    // Formulas are calculated on import and not on export (see toExportOptions): every formula is
-    // recalculated, so the stored snapshot does not depend on the values cached in the file.
-    // TODO: recalculate XLS, CSV and TSV imports as well. exchange-node rejects the option for them
-    // with INVALID_ARGUMENT, so their formulas keep the results the file holds, if any.
-    if (format === ExchangeFormat.XLSX) result.formulaCalculation = FormulaCalculationMode.FORCED;
+    // exchange-node defaults XLSX import to FormulaCalculationMode.FORCED, so omitting it
+    // recalculates every formula without depending on cached values in the uploaded file.
+    // XLS, CSV and TSV imports do not accept formulaCalculation.
   } else if (type === UniverType.UNIVER_BASE) {
     const xlsx = optionalObject(optionalObject(root?.base, "options.base")?.xlsx, "options.base.xlsx");
     assign(result, "mode", optionalOneOf(xlsx?.baseMode, BASE_IMPORT_MODES, "options.base.xlsx.baseMode"));
@@ -73,10 +70,8 @@ export function toExportOptions(type: UniverType, format: ExchangeFormat, option
     }
     result.ole = { attachmentSource: "online" };
   }
-  // The counterpart of the recalculation on import (see toImportOptions): formulas are exported with
-  // the results the snapshot holds. The Runtime calculates a snapshot when it saves or materializes
-  // it, so calculating again here would repeat that work.
-  if (type === UniverType.UNIVER_SHEET) result.formulaCalculation = FormulaCalculationMode.NO;
+  // Sheet exports omit formulaCalculation so exchange-node uses its default (FORCED),
+  // recalculating dynamic array spills that collaboration snapshots intentionally omit.
   const csv = format === ExchangeFormat.CSV || format === ExchangeFormat.TSV;
   if (type === UniverType.UNIVER_SHEET && csv) {
     // options.sheet.useImageUrl has no effect: URL images always export as the placeholder.

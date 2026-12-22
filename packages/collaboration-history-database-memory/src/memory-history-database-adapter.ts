@@ -15,6 +15,7 @@ import type {
  *
  * Every method runs synchronously inside its `async` body, which gives each call the atomicity a
  * database implementation provides with a transaction. Returned records are copies.
+ * @public
  */
 export class MemoryHistoryDatabaseAdapter implements IHistoryDatabaseAdapter {
   // Boundaries of each Unit in ascending start revision order; appends only ever add at the end.
