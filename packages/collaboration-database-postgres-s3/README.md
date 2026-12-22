@@ -97,3 +97,18 @@ Snapshot saves leave metadata unchanged.
 ## S3-compatible services
 
 Configure the client for the service: its endpoint, region and addressing style. Some services reject the request checksums newer SDK versions add by default; set `requestChecksumCalculation` and `responseChecksumValidation` to `'WHEN_REQUIRED'` on the client for them.
+
+## Reusing HTTPS connections for large block uploads
+
+In Node.js, the AWS SDK for JavaScript v3 adds `Expect: 100-continue` by default when a PUT body is at least 2 MiB. The client sends the headers first so the server can reject the request before the client uploads the block. A `100 Continue` response tells the client to send the body. The default Node HTTP handler uses a separate connection for each such request. [Smithy's explanation](https://github.com/smithy-lang/smithy-typescript/pull/1754)
+
+If your application frequently uploads large blocks and can send the body immediately, configure the `S3Client` passed to the Adapter so uploads can reuse pooled connections.
+
+```ts
+const client = new S3Client({
+  region: process.env.S3_REGION,
+  expectContinueHeader: false,
+});
+```
+
+To keep the handshake for larger uploads, set `expectContinueHeader: 8 * 1024 * 1024`, for example. This enables it for PUT bodies of 8 MiB or more.

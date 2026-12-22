@@ -1,6 +1,6 @@
 {
   "name": "@univerjs-pro/collaboration-database-postgres-s3",
-  "version": "1.5.2",
+  "version": "1.6.3",
   "description": "PostgreSQL IDatabaseAdapter for Univer Collaboration that stores Sheet blocks in an S3-compatible bucket",
   "license": "Apache-2.0",
   "repository": {
@@ -26,16 +26,16 @@
   },
   "peerDependencies": {
     "@aws-sdk/client-s3": "^3.1161.0",
-    "@univerjs-pro/collaboration-service": "1.5.2",
-    "@univerjs/protocol": "1.5.2",
+    "@univerjs-pro/collaboration-service": "1.6.3",
+    "@univerjs/protocol": "1.6.3",
     "pg": "^8.11.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1161.0",
     "@types/pg": "^8.15.0",
     "@univerjs-pro/collaboration-database-testkit": "workspace:*",
-    "@univerjs-pro/collaboration-service": "1.5.2",
-    "@univerjs/protocol": "1.5.2",
+    "@univerjs-pro/collaboration-service": "1.6.3",
+    "@univerjs/protocol": "1.6.3",
     "pg": "^8.16.0"
   }
 }
