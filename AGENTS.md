@@ -7,23 +7,30 @@ This file applies to the whole repository.
 This repository is the published, read-only copy of the open-source part of the Univer Collaboration
 SDK. The packages under `packages/*` and `testkits/*` are developed in the Univer Collaboration SDK
 repository, in its `packages-community/*` and `testkits-community/*` directories, next to the
-closed-source Service and Endpoint packages. At every SDK release the SDK's sync script replaces
-`packages/*` and `testkits/*` here with that release's source on a `sync/<version>` branch and opens a
-pull request; CI checks it and a maintainer merges it into `main`. `main` is protected and only
-receives merges that passed CI; nothing is pushed to it directly.
+closed-source Service and Endpoint packages. Whenever a public release is promoted to npm, the SDK's
+sync workflow replaces `packages/*` and `testkits/*` here with that release's source on a
+`sync/<version>` branch and opens a pull request against the target branch:
+
+- `main`: stable releases (`X.Y.Z`)
+- `next`: public prereleases (`X.Y.Z-alpha.*`, `X.Y.Z-beta.*`, `X.Y.Z-rc.*`)
+
+Both `main` and `next` are protected and only receive merges that passed CI; nothing is pushed to
+either branch directly.
 
 Consequences:
 
 - Do not edit anything under `packages/*` or `testkits/*` here; the next sync overwrites it. Propose
   the change through an issue or pull request instead, see `CONTRIBUTING.md`.
 - The root files are maintained here: `README.md`, `README.zh-CN.md`, `AGENTS.md`, `CONTRIBUTING.md`,
-  `LICENSE`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json` and `.github/`. When a new
-  package arrives, its row in the `README.md` package table is added here before the sync, which
-  fails when a package is missing from the table.
-- Package names and versions match the SDK: every SDK release has a matching state of `main` with the
-  same version in every manifest. Closed-source SDK packages and `@univerjs/protocol` are exact
-  version dependencies installed from the public npm registry; this repository never carries an
-  `.npmrc`, so `pnpm install` here is the same install a user does.
+  `LICENSE`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json` and `.github/`. Because
+  `main` and `next` enforce linear history and evolve independently, root-file updates (such as
+  adding a new package row to `README.md` before a sync) must be applied to whichever branch will
+  receive that release (`next` before a prerelease, `main` before a stable release).
+- Package names and versions match the SDK: every promoted SDK release has a matching state of
+  `main` (stable) or `next` (prerelease) with the same version in every manifest. Closed-source SDK
+  packages and `@univerjs/protocol` are exact version dependencies installed from the public npm
+  registry; this repository never carries an `.npmrc`, so `pnpm install` here is the same install a
+  user does.
 
 ## Repository layout
 
