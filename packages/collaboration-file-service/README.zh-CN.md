@@ -19,16 +19,32 @@ pnpm add \
 ```
 
 ```ts
+import { LocalFileBlobStore } from '@univerjs-pro/collaboration-file-blob-local';
+import { SQLiteFileDatabaseAdapter } from '@univerjs-pro/collaboration-file-database-sqlite';
+import { FileError, FileSource, UniverFileService } from '@univerjs-pro/collaboration-file-service';
+
 const database = new SQLiteFileDatabaseAdapter({ filename: './data/collaboration.sqlite' });
 const blobStore = new LocalFileBlobStore({ directory: './data/files' });
 const fileService = new UniverFileService({ database, blobStore });
 
+// `acl` is your application's authorization service.
 fileService.use('upload', async (ctx, next) => {
   if (ctx.request.source === FileSource.UnitEmbedded) {
-    await requireUnitEdit(ctx.userID, ctx.request.assign);
+    if (!await acl.canEdit(ctx.userID, ctx.request.assign)) {
+      throw new FileError('PERMISSION_DENIED', 'Edit permission required');
+    }
   }
   await next();
 });
+
+for (const action of ['signUrl', 'download'] as const) {
+  fileService.use(action, async (ctx, next) => {
+    if (ctx.record.source === FileSource.UnitEmbedded && !await acl.canRead(ctx.userID, ctx.record.assign)) {
+      throw new FileError('PERMISSION_DENIED', 'Read permission required');
+    }
+    await next();
+  });
+}
 
 await fileService.dispose();
 await database.dispose();
@@ -91,8 +107,7 @@ Unit ID 作为 `assign` 调用 `listFiles`。
 
 ## Middleware
 
-`use(action, middleware)` 返回 `Disposable`。middleware 调用 `next()` 继续，或抛出
-`FileError('PERMISSION_DENIED')` 拒绝。`ctx.request` 与 `ctx.record` 只读。直接操作不会执行 middleware。
+`use(action, middleware)` 返回 `Disposable`。`upload`、`signUrl` 与 `download` 各自维护独立的 middleware 链，未注册 middleware 时在内置归属校验通过后直接执行目标操作。middleware 调用 `next()` 继续，或抛出 `FileError('PERMISSION_DENIED', ...)` 拒绝。`ctx.request` 与 `ctx.record` 只读。直接操作不会执行 middleware。
 
 | Action | 执行时机 | 可见字段 | 典型用途 |
 | --- | --- | --- | --- |

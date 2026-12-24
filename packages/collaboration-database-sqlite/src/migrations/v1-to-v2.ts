@@ -10,6 +10,7 @@ import {
   setCoreVersion,
 } from "./shared.js";
 
+/** @public */
 export interface SQLiteCoreV1ToV2MigrationOptions {
   readonly filename: string;
   /** Override default History lookup and fallback for every Unit, including soft-deleted Units. */
@@ -24,6 +25,7 @@ export interface SQLiteCoreV1ToV2MigrationOptions {
  * Explicit, atomic migration from core schema v1 to v2. V2 adds the creator and creation time of
  * every Unit and the commit time of every changeset. Stop writers before calling; the resolvers
  * must not write to this database.
+ * @public
  */
 export async function migrateSQLiteCoreV1ToV2(options: SQLiteCoreV1ToV2MigrationOptions): Promise<void> {
   const fallbackCreatedAt = Date.now();

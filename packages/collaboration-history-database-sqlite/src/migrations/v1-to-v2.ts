@@ -1,6 +1,7 @@
 import { HISTORY_INDEX_SQL, HISTORY_SCHEMA_COMPONENT, HISTORY_TABLE_SQL } from "../schema.js";
 import { readComponentVersion, runMigration } from "./shared.js";
 
+/** @public */
 export interface SQLiteHistoryV1ToV2MigrationOptions {
   readonly filename: string;
 }
@@ -9,6 +10,7 @@ export interface SQLiteHistoryV1ToV2MigrationOptions {
  * Explicit, atomic migration from history schema v1 to v2. V1 stored every revision; v2 keeps only
  * segment boundaries. Stop writers before calling, and migrate the core and Worktree schemas of the
  * same file first: their migrations read creation facts from the v1 history rows.
+ * @public
  */
 export async function migrateSQLiteHistoryV1ToV2(options: SQLiteHistoryV1ToV2MigrationOptions): Promise<void> {
   runMigration(options.filename, (database) => {

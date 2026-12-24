@@ -22,12 +22,12 @@
     "coverage": "vitest run --coverage --passWithNoTests"
   },
   "peerDependencies": {
-    "@univerjs-pro/collaboration-history-service": "1.6.3",
-    "@univerjs/protocol": "1.6.3",
+    "@univerjs-pro/collaboration-history-service": "1.7.0",
+    "@univerjs/protocol": "1.7.0",
     "vitest": ">=4.1.0"
   },
   "devDependencies": {
-    "@univerjs-pro/collaboration-history-service": "1.6.3",
-    "@univerjs/protocol": "1.6.3"
+    "@univerjs-pro/collaboration-history-service": "1.7.0",
+    "@univerjs/protocol": "1.7.0"
   }
 }

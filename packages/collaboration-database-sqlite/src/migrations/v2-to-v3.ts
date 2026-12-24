@@ -12,6 +12,7 @@ import {
   setCoreVersion,
 } from "./shared.js";
 
+/** @public */
 export interface SQLiteCoreV2ToV3MigrationOptions {
   readonly filename: string;
 }
@@ -31,6 +32,7 @@ const BINARY_TAG = "__univerCollaborationBinary";
  * Explicit, atomic migration from core schema v2 to v3. V3 stores protocol objects as MessagePack
  * blobs and keeps hard-deleted Units as marker rows in `collaboration_units` instead of a tombstone
  * table. Stop writers before calling.
+ * @public
  */
 export async function migrateSQLiteCoreV2ToV3(options: SQLiteCoreV2ToV3MigrationOptions): Promise<void> {
   await runMigration(options.filename, (database) => {

@@ -16,16 +16,32 @@ pnpm add \
 ```
 
 ```ts
+import { LocalFileBlobStore } from '@univerjs-pro/collaboration-file-blob-local';
+import { SQLiteFileDatabaseAdapter } from '@univerjs-pro/collaboration-file-database-sqlite';
+import { FileError, FileSource, UniverFileService } from '@univerjs-pro/collaboration-file-service';
+
 const database = new SQLiteFileDatabaseAdapter({ filename: './data/collaboration.sqlite' });
 const blobStore = new LocalFileBlobStore({ directory: './data/files' });
 const fileService = new UniverFileService({ database, blobStore });
 
+// `acl` is your application's authorization service.
 fileService.use('upload', async (ctx, next) => {
   if (ctx.request.source === FileSource.UnitEmbedded) {
-    await requireUnitEdit(ctx.userID, ctx.request.assign);
+    if (!await acl.canEdit(ctx.userID, ctx.request.assign)) {
+      throw new FileError('PERMISSION_DENIED', 'Edit permission required');
+    }
   }
   await next();
 });
+
+for (const action of ['signUrl', 'download'] as const) {
+  fileService.use(action, async (ctx, next) => {
+    if (ctx.record.source === FileSource.UnitEmbedded && !await acl.canRead(ctx.userID, ctx.record.assign)) {
+      throw new FileError('PERMISSION_DENIED', 'Read permission required');
+    }
+    await next();
+  });
+}
 
 await fileService.dispose();
 await database.dispose();
@@ -83,7 +99,7 @@ The built-in check runs before middleware, so middleware can only narrow access.
 
 ## Middleware
 
-`use(action, middleware)` returns a `Disposable`. Middleware calls `next()` to continue or throws `FileError('PERMISSION_DENIED')` to reject. `ctx.request` and `ctx.record` are read-only. Direct operations never run middleware.
+`use(action, middleware)` returns a `Disposable`. Each action (`upload`, `signUrl`, `download`) maintains its own independent middleware chain and executes directly after the built-in ownership check when no middleware is registered for it. Middleware calls `next()` to continue or throws `FileError('PERMISSION_DENIED', ...)` to reject. `ctx.request` and `ctx.record` are read-only. Direct operations never run middleware.
 
 | Action | Runs | Visible fields | Typical use |
 | --- | --- | --- | --- |

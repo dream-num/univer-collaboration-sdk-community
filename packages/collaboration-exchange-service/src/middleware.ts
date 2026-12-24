@@ -1,27 +1,40 @@
 import type { Disposable } from "@univerjs-pro/collaboration-service";
 import type { ExchangeContext, ExchangeSnapshot, ExportRequest, ImportRequest } from "./types.js";
 
-/** Runs after request validation and the source file ownership check, before the task is created. @public */
+/**
+ * Context passed to `"import"` middleware after input validation and source ownership checks,
+ * before a task is created. `request` is frozen and read-only.
+ * @public
+ */
 export type ImportMiddlewareContext = ExchangeContext<ImportRequest>;
 
 /**
- * Runs before the task is created: after the Unit is read for a `unitID` export, after the snapshot
- * is decoded for a `jsonID` export. `snapshot` is present only for `jsonID` exports.
+ * Context passed to `"export"` middleware after input validation, before a task is created.
+ * `request` is frozen and read-only.
  * @public
  */
 export interface ExportMiddlewareContext extends ExchangeContext<ExportRequest> {
+  /** Decoded read-only client snapshot; present only for `jsonID` exports. */
   readonly snapshot?: ExchangeSnapshot;
 }
 
-/** @public */
+/** Advances execution to the next middleware in the same action chain. @public */
 export type ExchangeMiddlewareNext = () => Promise<void>;
-/** @public */
-export type ExchangeMiddleware<TContext> = (context: TContext, next: ExchangeMiddlewareNext) => void | Promise<void>;
 
-/** @public */
+/**
+ * Interceptor registered via `UniverExchangeService.use`. Call `next()` to proceed or throw to
+ * reject the request before any task is created. Runs once per request and is never retried.
+ * @public
+ */
+export type ExchangeMiddleware<TContext> = (
+  context: TContext,
+  next: ExchangeMiddlewareNext
+) => void | Promise<void>;
+
+/** Independent lifecycle actions that accept Exchange middleware. @public */
 export type ExchangeMiddlewareAction = "import" | "export";
 
-/** @public */
+/** Maps each Exchange middleware action to its typed handler signature. @public */
 export interface ExchangeMiddlewareMap {
   readonly import: ExchangeMiddleware<ImportMiddlewareContext>;
   readonly export: ExchangeMiddleware<ExportMiddlewareContext>;
@@ -29,7 +42,7 @@ export interface ExchangeMiddlewareMap {
 
 type InternalMiddleware = ExchangeMiddleware<unknown>;
 
-// One chain per action; next() only continues within the same action.
+// One independent middleware chain per action; next() only advances within the same action.
 export class ExchangeMiddlewareRegistry {
   private readonly _middlewares = new Map<ExchangeMiddlewareAction, InternalMiddleware[]>();
 
@@ -57,7 +70,9 @@ export class ExchangeMiddlewareRegistry {
       let called = false;
       let downstream: Promise<void> | undefined;
       const next = () => {
-        if (called) throw new Error(`Middleware for action ${action} called next() more than once`);
+        if (called) {
+          throw new Error(`Middleware for action ${action} called next() more than once`);
+        }
         called = true;
         downstream = dispatch(index + 1);
         return downstream;
@@ -68,7 +83,9 @@ export class ExchangeMiddlewareRegistry {
         if (downstream) await downstream.catch(() => undefined);
         throw error;
       }
-      if (!called) throw new Error(`Middleware for action ${action} completed without calling next()`);
+      if (!called) {
+        throw new Error(`Middleware for action ${action} completed without calling next()`);
+      }
       await downstream;
     };
     await dispatch(0);
