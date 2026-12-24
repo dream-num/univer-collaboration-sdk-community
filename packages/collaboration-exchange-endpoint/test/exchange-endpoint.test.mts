@@ -10,7 +10,7 @@ import { importBufferToSnapshot } from "@univerjs-pro/exchange-node";
 import { ErrorCode, UniverType } from "@univerjs/protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { UniverExchangeEndpoint, type UniverExchangeEndpointOptions } from "../src/index.js";
-import { protocolError } from "../src/protocol-errors.js";
+import { protocolError, taskProtocolError } from "../src/protocol-errors.js";
 
 vi.mock("@univerjs-pro/exchange-node", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@univerjs-pro/exchange-node")>()),
@@ -32,7 +32,11 @@ async function createHost(options: UniverExchangeEndpointOptions = {}, override?
     blobStore: new MemoryFileBlobStore(),
     cleanup: false,
   });
-  const service = new UniverExchangeService({ collabService, fileService });
+  const service = new UniverExchangeService({
+    collabService,
+    fileService,
+    runtime: { execution: { mode: "in-process" } },
+  });
   const transport = createNodeTransport();
   transport.use(async (ctx, next) => {
     const userID = ctx.incomingMessage.headers["x-user-id"];
@@ -203,7 +207,7 @@ describe("UniverExchangeEndpoint", () => {
     expect(json.error.code).toBe(ErrorCode.INVALID_ARGUMENT);
   });
 
-  it("rejects online OLE export for CSV and a missing Unit in the export response", async () => {
+  it("rejects online OLE export for CSV synchronously, fails missing unitID export asynchronously, and rejects missing jsonID synchronously", async () => {
     const { base } = await createHost();
     const online = await post(`${base}/universer-api/exchange/2/export`, {
       unitID: "u",
@@ -214,8 +218,18 @@ describe("UniverExchangeEndpoint", () => {
     expect(online.json).toMatchObject({ error: { code: ErrorCode.INVALID_ARGUMENT }, taskID: "" });
     expect(online.json.error.message).toContain("oleAttachmentSource");
 
-    const missing = await post(`${base}/universer-api/exchange/2/export`, { unitID: "missing", format: "xlsx" });
-    expect(missing).toMatchObject({ status: 200, json: { error: { code: ErrorCode.NOT_FOUND }, taskID: "" } });
+    // Claim-Check: unitID existence/authorization is checked by the worker, not pre-read on intake.
+    const missingUnit = await post(`${base}/universer-api/exchange/2/export`, { unitID: "missing", format: "xlsx" });
+    expect(missingUnit).toMatchObject({ status: 200, json: { error: { code: ErrorCode.OK } } });
+    const missingUnitTask = await waitForTerminal(base, missingUnit.json.taskID);
+    expect(missingUnitTask).toMatchObject({
+      status: 200,
+      json: { error: { code: ErrorCode.NOT_FOUND }, status: "failed" },
+    });
+
+    // jsonID uploads are validated and decoded synchronously before task creation.
+    const missingJson = await post(`${base}/universer-api/exchange/2/export`, { jsonID: "missing", format: "xlsx" });
+    expect(missingJson).toMatchObject({ status: 200, json: { error: { code: ErrorCode.NOT_FOUND }, taskID: "" } });
   });
 
   it("uses the route type over the body type", async () => {
@@ -254,8 +268,38 @@ describe("UniverExchangeEndpoint", () => {
     await waitForTerminal(base, created.json.taskID);
   });
 
+  it("maps a running task to pending and maps SERVICE_BUSY to TOO_MANY_REQUESTS", async () => {
+    const getTaskMock = vi.fn(async () => ({
+      taskID: "t-run",
+      kind: "import" as const,
+      status: "running" as const,
+      createdAt: 1,
+      updatedAt: 2,
+    }));
+    const createImportTask = vi.fn(async () => {
+      throw new ExchangeServiceError("SERVICE_BUSY", "queue full");
+    });
+    const { base } = await createHost({}, { getTask: getTaskMock, createImportTask } as unknown as IUniverExchangeService);
+
+    const running = await getTask(base, "t-run");
+    expect(running.json).toEqual({ error: { code: ErrorCode.OK, message: "" }, taskID: "t-run", status: "pending" });
+
+    const busy = await post(`${base}/universer-api/exchange/2/import`, { fileID: "f", outputType: 1 });
+    expect(busy).toMatchObject({
+      status: 200,
+      json: { error: { code: ErrorCode.TOO_MANY_REQUESTS, message: "queue full" }, taskID: "" },
+    });
+  });
+
   it("maps a done export task with an empty fileUrl", async () => {
-    const getTaskMock = vi.fn(async () => ({ taskID: "t", kind: "export", status: "done", result: { fileID: "f" } }));
+    const getTaskMock = vi.fn(async () => ({
+      taskID: "t",
+      kind: "export" as const,
+      status: "done" as const,
+      result: { fileID: "f" },
+      createdAt: 1,
+      updatedAt: 2,
+    }));
     const { base } = await createHost({}, { getTask: getTaskMock } as unknown as IUniverExchangeService);
 
     const task = await getTask(base, "t");
@@ -269,7 +313,14 @@ describe("UniverExchangeEndpoint", () => {
   });
 
   it("maps a done Unit import with an empty jsonID", async () => {
-    const getTaskMock = vi.fn(async () => ({ taskID: "t", kind: "import", status: "done", result: { outputType: 1, unitID: "u" } }));
+    const getTaskMock = vi.fn(async () => ({
+      taskID: "t",
+      kind: "import" as const,
+      status: "done" as const,
+      result: { outputType: 1 as const, unitID: "u" },
+      createdAt: 1,
+      updatedAt: 2,
+    }));
     const { base } = await createHost({}, { getTask: getTaskMock } as unknown as IUniverExchangeService);
 
     const task = await getTask(base, "t");
@@ -304,28 +355,35 @@ describe("UniverExchangeEndpoint", () => {
   });
 });
 
-describe("protocolError", () => {
-  const exchangeError = (code: string) => Object.assign(new Error(code), { name: "ExchangeError", code });
-
+describe("protocolError and taskProtocolError", () => {
   it.each([
-    ["INVALID_ARGUMENT", ErrorCode.INVALID_ARGUMENT],
+    ["INVALID_REQUEST", ErrorCode.INVALID_ARGUMENT],
+    ["UNAUTHENTICATED", ErrorCode.UNAUTHENTICATED],
+    ["FILE_NOT_FOUND", ErrorCode.NOT_FOUND],
+    ["TASK_NOT_FOUND", ErrorCode.NOT_FOUND],
+    ["UNIT_NOT_FOUND", ErrorCode.NOT_FOUND],
+    ["PERMISSION_DENIED", ErrorCode.PERMISSION_DENIED],
+    ["PAYLOAD_TOO_LARGE", ErrorCode.INVALID_ARGUMENT],
     ["UNSUPPORTED_FORMAT", ErrorCode.INVALID_ARGUMENT],
     ["INVALID_FILE", ErrorCode.INVALID_ARGUMENT],
     ["INCOMPLETE_SNAPSHOT", ErrorCode.INVALID_ARGUMENT],
-    ["IO_ERROR", ErrorCode.INTERNAL_ERROR],
-    ["NATIVE_LOAD_FAILED", ErrorCode.INTERNAL_ERROR],
+    ["SERVICE_BUSY", ErrorCode.TOO_MANY_REQUESTS],
+    ["SERVICE_DISPOSED", ErrorCode.INTERNAL_ERROR],
     ["CONVERSION_FAILED", ErrorCode.INTERNAL_ERROR],
+    ["TASK_EXPIRED", ErrorCode.INTERNAL_ERROR],
+    ["INTERNAL_ERROR", ErrorCode.INTERNAL_ERROR],
     ["LICENSE_EXPORT_QUOTA_EXCEEDED", ErrorCode.LICENSE_EXPORT_QUOTA_EXCEEDED],
     ["LICENSE_INVALID", ErrorCode.LICENSE_INVALID],
     ["LICENSE_POLICY_INVALID", ErrorCode.LICENSE_POLICY_INVALID],
     ["LICENSE_NOT_YET_EFFECTIVE", ErrorCode.LICENSE_NOT_YET_EFFECTIVE],
     ["LICENSE_UNIT_TYPE_REJECTED", ErrorCode.LICENSE_UNIT_TYPE_REJECTED],
     ["LICENSE_VERSION_NOT_ALLOWED", ErrorCode.LICENSE_VERSION_NOT_ALLOWED],
+    ["LICENSE_DOMAIN_REJECTED", ErrorCode.LICENSE_DOMAIN_REJECTED],
     ["LICENSE_CONCURRENCY_TIMEOUT", ErrorCode.LICENSE_CONCURRENCY_TIMEOUT],
     ["LICENSE_USAGE_STATE_INVALID", ErrorCode.LICENSE_USAGE_STATE_INVALID],
     ["LICENSE_USAGE_STORAGE_ERROR", ErrorCode.LICENSE_USAGE_STORAGE_ERROR],
-  ])("maps exchange-node %s", (code, expected) => {
-    expect(protocolError(exchangeError(code))).toEqual({ code: expected, message: code });
+  ] as const)("maps ExchangeTaskError %s", (code, expected) => {
+    expect(taskProtocolError({ code, message: code })).toEqual({ code: expected, message: code });
   });
 
   it.each([
@@ -333,6 +391,7 @@ describe("protocolError", () => {
     [new ExchangeServiceError("UNAUTHENTICATED", "m"), ErrorCode.UNAUTHENTICATED],
     [new ExchangeServiceError("FILE_NOT_FOUND", "m"), ErrorCode.NOT_FOUND],
     [new ExchangeServiceError("TASK_NOT_FOUND", "m"), ErrorCode.NOT_FOUND],
+    [new ExchangeServiceError("SERVICE_BUSY", "m"), ErrorCode.TOO_MANY_REQUESTS],
     [new ExchangeServiceError("SERVICE_DISPOSED", "m"), ErrorCode.INTERNAL_ERROR],
     [new FileError("INVALID_REQUEST", "m"), ErrorCode.INVALID_ARGUMENT],
     [new FileError("PAYLOAD_TOO_LARGE", "m"), ErrorCode.INVALID_ARGUMENT],
@@ -356,8 +415,11 @@ describe("protocolError", () => {
     expect(protocolError(error)).toEqual({ code: expected, message: "m" });
   });
 
-  it("treats an unknown exchange-node code and a non-Error value as INTERNAL_ERROR", () => {
-    expect(protocolError(exchangeError("LICENSE_SOMETHING_NEW")).code).toBe(ErrorCode.INTERNAL_ERROR);
+  it("treats unknown task codes and non-Error values as INTERNAL_ERROR", () => {
+    expect(taskProtocolError({ code: "UNKNOWN" as never, message: "x" })).toEqual({
+      code: ErrorCode.INTERNAL_ERROR,
+      message: "x",
+    });
     expect(protocolError("plain string")).toEqual({ code: ErrorCode.INTERNAL_ERROR, message: "plain string" });
   });
 });

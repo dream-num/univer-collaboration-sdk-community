@@ -6,11 +6,13 @@ import { migrateSQLiteCoreV1ToV2, type SQLiteCoreV1ToV2MigrationOptions } from "
 import { migrateSQLiteCoreV2ToV3 } from "./v2-to-v3.js";
 import { migrateSQLiteCoreV3ToV4 } from "./v3-to-v4.js";
 
+/** @public */
 export interface SQLiteCoreMigrationOptions extends SQLiteCoreV1ToV2MigrationOptions {
   /** Where the backup is written before any change. Defaults to `<filename>.v<from>.backup`. */
   readonly backupFilename?: string;
 }
 
+/** @public */
 export interface SQLiteCoreMigrationResult {
   /** Core schema version found in the file. */
   readonly from: number;
@@ -31,6 +33,7 @@ const STEPS: readonly ((options: SQLiteCoreV1ToV2MigrationOptions) => Promise<vo
  * Brings a database to the core schema version this package writes. The file is backed up first,
  * then every missing step runs in its own transaction. A failed step leaves the file at the last
  * complete version, so the call can be repeated after the cause is fixed. Stop writers before calling.
+ * @public
  */
 export async function migrateSQLiteCore(options: SQLiteCoreMigrationOptions): Promise<SQLiteCoreMigrationResult> {
   const from = readCoreVersion(options.filename);

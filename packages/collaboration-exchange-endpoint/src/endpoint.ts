@@ -6,7 +6,7 @@ import type {
 } from "@univerjs-pro/collaboration-transport-node";
 import type { CollabContext } from "@univerjs-pro/collaboration-service";
 import { parseExportBody, parseImportBody, parseRouteType, taskResponseBody } from "./protocol.js";
-import { OK_ERROR, protocolError, writeJson } from "./protocol-errors.js";
+import { OK_ERROR, protocolError, taskProtocolError, writeJson } from "./protocol-errors.js";
 
 /** @public */
 export interface UniverExchangeEndpointOptions {
@@ -75,7 +75,7 @@ export class UniverExchangeEndpoint implements NodeTransportEndpoint {
     const taskID = ctx.params.taskID ?? "";
     try {
       const task = await this._service.getTask(taskID, this._context(ctx));
-      writeJson(ctx.response, taskResponseBody(task, protocolError));
+      writeJson(ctx.response, taskResponseBody(task, taskProtocolError));
     } catch (error) {
       writeJson(ctx.response, { error: protocolError(error), taskID, status: "failed" });
     }

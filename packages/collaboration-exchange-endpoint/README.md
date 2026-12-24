@@ -13,6 +13,8 @@ HTTP request
 
 ## Installation and registration
 
+Requires Node.js `>=22`.
+
 ```bash
 pnpm add \
   @univerjs-pro/collaboration-exchange-service \
@@ -21,12 +23,15 @@ pnpm add \
 ```
 
 ```ts
+import { UniverExchangeEndpoint } from '@univerjs-pro/collaboration-exchange-endpoint';
+
+// `transport` is your NodeTransport, `fileEndpoint` is UniverFileEndpoint, `exchangeService` is UniverExchangeService.
 transport.use(authenticationMiddleware);
 transport.register(fileEndpoint);
 transport.register(new UniverExchangeEndpoint(exchangeService));
 ```
 
-Register it after the File Endpoint, so that Transport disposes it first. The Endpoint does not dispose the Exchange Service.
+Register it after the File Endpoint so Transport disposes it first. The Endpoint does not dispose `exchangeService`.
 
 | Option | Default |
 | --- | --- |
@@ -36,23 +41,24 @@ Register it after the File Endpoint, so that Transport disposes it first. The En
 
 | Method | Path | Body | Response |
 | --- | --- | --- | --- |
-| `POST` | `{prefix}/exchange/{type}/import` | `{ fileID, outputType, options? }` | `{ error, taskID }` |
+| `POST` | `{prefix}/exchange/{type}/import` | `{ fileID, outputType, sourceUnitID?, options? }` | `{ error, taskID }` |
 | `POST` | `{prefix}/exchange/{type}/export` | `{ unitID or jsonID, format, options? }` | `{ error, taskID }` |
 | `GET` | `{prefix}/exchange/task/{taskID}` | | `{ error, taskID, status, import?, export? }` |
 
-`{type}` is the `UniverType` number. With the default prefix these are the URLs `exchange-client` uses by default.
+`{type}` is the `UniverType` number. With the default prefix these match the default URLs of `exchange-client`.
 
-All three routes answer HTTP 200 and put the result in `error.code`. A task response has `status: "pending"` or `"done"` with `error.code = OK`, and `status: "failed"` with the failure code. `export.fileUrl` is always empty; clients get the download URL from the File sign-url route.
+All three routes answer HTTP 200 and report business errors in `error.code`. On the task route, Service states `"pending"` and `"running"` both return `status: "pending"` with `error.code = OK`; `"done"` returns `error.code = OK` with `import` or `export` results (`export.fileUrl` is empty because clients resolve download URLs through the File sign-url route); `"failed"` returns the mapped failure code.
 
 ## Error codes
 
 | Source | `error.code` |
 | --- | --- |
-| Invalid request, unsupported type, format or option; invalid file or snapshot | `INVALID_ARGUMENT` |
-| Missing user | `UNAUTHENTICATED` |
-| File, Unit or task not found | `NOT_FOUND` |
-| Permission denied by the collaboration Service or File Service | `PERMISSION_DENIED` |
-| `exchange-node` License errors | the `LICENSE_*` code with the same name |
-| Anything else, including errors thrown by Exchange middleware | `INTERNAL_ERROR` |
+| Invalid request, unsupported type/format/option, invalid file or snapshot, payload too large | `INVALID_ARGUMENT` |
+| Missing authenticated user | `UNAUTHENTICATED` |
+| File, Unit, or task not found | `NOT_FOUND` |
+| Permission denied (Exchange middleware or failed task) | `PERMISSION_DENIED` |
+| Queue full (`SERVICE_BUSY`) | `TOO_MANY_REQUESTS` |
+| License errors (`exchange-node` or `CollabError`) | matching `LICENSE_*` code |
+| Expired lease (`TASK_EXPIRED`), conversion failure, disposed service, or unhandled error | `INTERNAL_ERROR` |
 
-`error.message` keeps the original message.
+`error.message` preserves the original message.

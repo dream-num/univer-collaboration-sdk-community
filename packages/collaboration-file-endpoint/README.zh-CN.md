@@ -24,6 +24,8 @@ pnpm add \
 ```
 
 ```ts
+import { UniverFileEndpoint } from '@univerjs-pro/collaboration-file-endpoint';
+
 const fileEndpoint = new UniverFileEndpoint(fileService, {
   maxUploadBytes: 100 * 1024 * 1024,
 });

@@ -1,6 +1,6 @@
 {
   "name": "@univerjs-pro/collaboration-file-database-postgres",
-  "version": "1.6.3",
+  "version": "1.7.0",
   "description": "PostgreSQL IFileDatabaseAdapter for Univer Collaboration built on node-postgres",
   "license": "Apache-2.0",
   "repository": {

@@ -20,8 +20,8 @@
   },
   "dependencies": {
     "@univerjs-pro/collaboration-database-testkit": "workspace:*",
-    "@univerjs-pro/collaboration-worktree-service": "1.6.3",
-    "@univerjs/protocol": "1.6.3"
+    "@univerjs-pro/collaboration-worktree-service": "1.7.0",
+    "@univerjs/protocol": "1.7.0"
   },
   "peerDependencies": {
     "vitest": ">=4.1.0"

@@ -14,10 +14,12 @@ import type {
   GetCommentDatabaseInput,
   ICommentDatabaseAdapter,
   ListThreadsDatabaseInput,
+  SetCommentReactionDatabaseInput,
+  SetCommentReactionDatabaseResult,
   SetThreadSolvedDatabaseInput,
   SetThreadSolvedDatabaseResult,
 } from "@univerjs-pro/collaboration-comment-service";
-import { CommentSolvedStatus } from "@univerjs/protocol";
+import { CommentSolvedStatus, type ICommentReaction } from "@univerjs/protocol";
 
 import { COMMENT_SCHEMA_SQL, SCHEMA_COMPONENT, SCHEMA_VERSION, SCHEMA_VERSIONS_SQL } from "./schema.js";
 
@@ -25,15 +27,19 @@ interface CommentRow {
   readonly unit_id: string;
   readonly thread_id: string;
   readonly reply_id: string;
+  readonly reply_to_comment_id: string | null;
   readonly author_user_id: string;
   readonly content: string;
   readonly mentions_json: string;
+  readonly attachments_json: string | null;
+  readonly reactions_json?: string;
   readonly solved: number;
   readonly created_at: number;
   readonly updated_at: number;
   readonly generation: string;
 }
 
+/** @public */
 export interface SQLiteCommentDatabaseAdapterOptions {
   /** SQLite filename or `:memory:`. The parent directory must already exist. */
   readonly filename: string;
@@ -47,6 +53,7 @@ export interface SQLiteCommentDatabaseAdapterOptions {
  *
  * The constructor initializes an empty database and rejects a database whose comment schema
  * version differs from the one this adapter writes.
+ * @public
  */
 export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
   private readonly _database: Database.Database;
@@ -72,9 +79,15 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
     return this._transaction(() => {
       if (this._getByReply(input.unitID, input.threadID)) return { status: "duplicate" };
       const now = Date.now();
+      const attachments = normalizeStoredAttachments(input.attachments);
       this._insert({
-        ...input,
+        unitID: input.unitID,
+        threadID: input.threadID,
         replyID: input.threadID,
+        authorUserID: input.authorUserID,
+        content: input.content,
+        ...(attachments === undefined ? {} : { attachments }),
+        mentions: input.mentions,
         solved: CommentSolvedStatus.OpenOrReOpen,
         createdAt: now,
         updatedAt: now,
@@ -91,9 +104,21 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
       const root = this._getByReply(input.unitID, input.threadID);
       if (!root || root.threadID !== root.replyID) return { status: "not-found" };
       if (root.solved !== CommentSolvedStatus.OpenOrReOpen) return { status: "closed" };
+      if (input.replyToCommentID !== undefined && input.replyToCommentID !== root.replyID) {
+        const target = this._getByReply(input.unitID, input.replyToCommentID);
+        if (target?.threadID !== input.threadID) return { status: "target-not-found" };
+      }
       const now = Date.now();
+      const attachments = normalizeStoredAttachments(input.attachments);
       this._insert({
-        ...input,
+        unitID: input.unitID,
+        threadID: input.threadID,
+        replyID: input.replyID,
+        ...(input.replyToCommentID === undefined ? {} : { replyToCommentID: input.replyToCommentID }),
+        authorUserID: input.authorUserID,
+        content: input.content,
+        ...(attachments === undefined ? {} : { attachments }),
+        mentions: input.mentions,
         solved: root.solved,
         createdAt: now,
         updatedAt: now,
@@ -109,14 +134,14 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
     return record?.threadID === input.threadID ? record : null;
   }
 
-  async listThreads(input: ListThreadsDatabaseInput, _context: CommentDatabaseContext): Promise<readonly CommentRecord[]> {
+  async listThreads(input: ListThreadsDatabaseInput, context: CommentDatabaseContext): Promise<readonly CommentRecord[]> {
     this._assertOpen();
     const ids = [...new Set(input.threadIDs)];
     const rows = ids.length === 0
-      ? this._database.prepare(`${SELECT_COLUMNS} WHERE unit_id = ?`).all(input.unitID)
+      ? this._database.prepare(`${SELECT_LIST} WHERE c.unit_id = ?`).all(context.userID, input.unitID)
       : this._database
-          .prepare(`${SELECT_COLUMNS} WHERE unit_id = ? AND thread_id IN (${ids.map(() => "?").join(",")})`)
-          .all(input.unitID, ...ids);
+          .prepare(`${SELECT_LIST} WHERE c.unit_id = ? AND c.thread_id IN (${ids.map(() => "?").join(",")})`)
+          .all(context.userID, input.unitID, ...ids);
     return (rows as unknown as CommentRow[]).map(rowToRecord).sort(compareRecords);
   }
 
@@ -128,18 +153,26 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
       if (!target || target.threadID !== input.threadID || !root) return { status: "not-found" };
       if (root.solved !== CommentSolvedStatus.OpenOrReOpen) return { status: "closed" };
       if (target.authorUserID !== input.expectedAuthorUserID) return { status: "author-mismatch" };
-      if (target.content === input.content && equalStrings(target.mentions, input.mentions)) {
+      const nextAttachments = input.attachments === undefined
+        ? target.attachments
+        : normalizeStoredAttachments(input.attachments);
+      if (
+        target.content === input.content
+        && equalStrings(target.mentions, input.mentions)
+        && equalOptionalStrings(target.attachments, nextAttachments)
+      ) {
         return { status: "unchanged", record: target };
       }
       this._database
         .prepare(
           `UPDATE collaboration_comments
-           SET content = ?, mentions_json = ?, updated_at = ?
+           SET content = ?, mentions_json = ?, attachments_json = ?, updated_at = ?
            WHERE unit_id = ? AND thread_id = ? AND reply_id = ?`,
         )
         .run(
           input.content,
           JSON.stringify(input.mentions),
+          nextAttachments === undefined ? null : JSON.stringify(nextAttachments),
           Math.max(Date.now(), target.updatedAt + 1),
           input.unitID,
           input.threadID,
@@ -170,15 +203,51 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
       if (!target || target.threadID !== input.threadID) return { status: "not-found" };
       if (target.generation !== input.expectedGeneration) return { status: "generation-mismatch" };
       if (input.replyID === undefined) {
+        // Delete reactions explicitly instead of relying on connection-level PRAGMA foreign_keys.
+        this._database
+          .prepare(
+            `DELETE FROM collaboration_comment_reactions
+             WHERE unit_id = ? AND reply_id IN (
+               SELECT reply_id FROM collaboration_comments WHERE unit_id = ? AND thread_id = ?
+             )`,
+          )
+          .run(input.unitID, input.unitID, input.threadID);
         this._database
           .prepare("DELETE FROM collaboration_comments WHERE unit_id = ? AND thread_id = ?")
           .run(input.unitID, input.threadID);
       } else {
         this._database
+          .prepare("DELETE FROM collaboration_comment_reactions WHERE unit_id = ? AND reply_id = ?")
+          .run(input.unitID, input.replyID);
+        this._database
           .prepare("DELETE FROM collaboration_comments WHERE unit_id = ? AND thread_id = ? AND reply_id = ?")
           .run(input.unitID, input.threadID, input.replyID);
       }
       return { status: "deleted" };
+    });
+  }
+
+  async setCommentReaction(
+    input: SetCommentReactionDatabaseInput,
+    _context: CommentDatabaseContext
+  ): Promise<SetCommentReactionDatabaseResult> {
+    this._assertOpen();
+    return this._transaction(() => {
+      const target = this._getByReply(input.unitID, input.replyID);
+      const root = this._getByReply(input.unitID, input.threadID);
+      if (!target || target.threadID !== input.threadID || !root) return { status: "not-found" };
+      if (root.solved !== CommentSolvedStatus.OpenOrReOpen) return { status: "closed" };
+      const statement = input.active
+        ? "INSERT INTO collaboration_comment_reactions (unit_id, reply_id, emoji, user_id) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING"
+        : "DELETE FROM collaboration_comment_reactions WHERE unit_id = ? AND reply_id = ? AND emoji = ? AND user_id = ?";
+      const result = this._database.prepare(statement).run(input.unitID, input.replyID, input.emoji, input.userID);
+      const row = this._database
+        .prepare(`${SELECT_LIST} WHERE c.unit_id = ? AND c.reply_id = ?`)
+        .get(input.userID, input.unitID, input.replyID) as CommentRow;
+      return {
+        status: result.changes > 0 ? "updated" : "unchanged",
+        reactions: reactionsOf(row.reactions_json!),
+      };
     });
   }
 
@@ -194,8 +263,9 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
       const version = this._readSchemaVersion();
       if (version === SCHEMA_VERSION) return;
       if (version !== undefined) {
+        const remedy = version < SCHEMA_VERSION ? "run migrateSQLiteComment first" : "upgrade the adapter";
         throw new Error(
-          `Comment schema version ${version} is not supported by this adapter (expected ${SCHEMA_VERSION})`,
+          `Comment schema version ${version} is not supported by this adapter (expected ${SCHEMA_VERSION}); ${remedy}`,
         );
       }
       this._createSchema();
@@ -221,17 +291,19 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
     this._database
       .prepare(
         `INSERT INTO collaboration_comments
-         (unit_id, thread_id, reply_id, author_user_id, content, mentions_json,
-          solved, created_at, updated_at, generation)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (unit_id, thread_id, reply_id, reply_to_comment_id, author_user_id, content, mentions_json,
+          attachments_json, solved, created_at, updated_at, generation)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .run(
         record.unitID,
         record.threadID,
         record.replyID,
+        record.replyToCommentID ?? null,
         record.authorUserID,
         record.content,
         JSON.stringify(record.mentions),
+        record.attachments && record.attachments.length > 0 ? JSON.stringify(record.attachments) : null,
         record.solved,
         record.createdAt,
         record.updatedAt,
@@ -274,15 +346,42 @@ export class SQLiteCommentDatabaseAdapter implements ICommentDatabaseAdapter {
   }
 }
 
-const SELECT_COLUMNS = `SELECT unit_id, thread_id, reply_id, author_user_id,
-  content, mentions_json, solved, created_at, updated_at, generation
+const SELECT_COLUMNS = `SELECT unit_id, thread_id, reply_id, reply_to_comment_id, author_user_id,
+  content, mentions_json, attachments_json, solved, created_at, updated_at, generation
   FROM collaboration_comments`;
+
+const SELECT_LIST = `SELECT c.unit_id, c.thread_id, c.reply_id, c.reply_to_comment_id, c.author_user_id,
+  c.content, c.mentions_json, c.attachments_json, c.solved, c.created_at, c.updated_at, c.generation, (
+    SELECT json_group_array(json_object('emoji', emoji, 'count', total, 'mine', mine)) FROM (
+      SELECT emoji, COUNT(*) AS total, MAX(user_id = ?) AS mine
+      FROM collaboration_comment_reactions
+      WHERE unit_id = c.unit_id AND reply_id = c.reply_id
+      GROUP BY emoji
+    )
+  ) AS reactions_json
+  FROM collaboration_comments c`;
+
+function reactionsOf(json: string): ICommentReaction[] {
+  const rows = JSON.parse(json) as { emoji: string; count: number; mine: number }[];
+  return rows
+    .map((row) => ({ emoji: row.emoji, count: row.count, mine: Boolean(row.mine) }))
+    .sort((left, right) => (left.emoji < right.emoji ? -1 : left.emoji > right.emoji ? 1 : 0));
+}
 
 function rowToRecord(row: CommentRow): CommentRecord {
   const mentions = JSON.parse(row.mentions_json) as unknown;
   if (!Array.isArray(mentions) || mentions.some((mention) => typeof mention !== "string")) {
     throw new Error("SQLite Comment contains invalid mentions");
   }
+  let attachments: string[] | undefined;
+  if (row.attachments_json !== null) {
+    const parsed = JSON.parse(row.attachments_json) as unknown;
+    if (!Array.isArray(parsed) || parsed.some((id) => typeof id !== "string")) {
+      throw new Error("SQLite Comment contains invalid attachments");
+    }
+    if (parsed.length > 0) attachments = parsed;
+  }
+  const reactions = row.reactions_json === undefined ? undefined : reactionsOf(row.reactions_json);
   if (row.solved !== CommentSolvedStatus.OpenOrReOpen && row.solved !== CommentSolvedStatus.Solved) {
     throw new Error("SQLite Comment contains invalid solved status");
   }
@@ -290,8 +389,11 @@ function rowToRecord(row: CommentRow): CommentRecord {
     unitID: row.unit_id,
     threadID: row.thread_id,
     replyID: row.reply_id,
+    ...(row.reply_to_comment_id === null ? {} : { replyToCommentID: row.reply_to_comment_id }),
     authorUserID: row.author_user_id,
     content: row.content,
+    ...(attachments === undefined ? {} : { attachments }),
+    ...(reactions && reactions.length > 0 ? { reactions } : {}),
     mentions,
     solved: row.solved,
     createdAt: row.created_at,
@@ -311,4 +413,13 @@ function compareRecords(left: CommentRecord, right: CommentRecord): number {
 
 function equalStrings(left: readonly string[], right: readonly string[]): boolean {
   return left.length === right.length && left.every((value, index) => value === right[index]);
+}
+
+function normalizeStoredAttachments(value: readonly string[] | undefined): readonly string[] | undefined {
+  return value && value.length > 0 ? [...value] : undefined;
+}
+
+function equalOptionalStrings(left: readonly string[] | undefined, right: readonly string[] | undefined): boolean {
+  if (left === undefined || right === undefined) return left === right;
+  return equalStrings(left, right);
 }
