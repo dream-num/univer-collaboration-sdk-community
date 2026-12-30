@@ -31,9 +31,17 @@ jobs:
         shell: bash
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: echo "version=${HEAD_REF#sync/}" >> "$GITHUB_OUTPUT"
+        run: |
+          VER="${HEAD_REF#sync/}"
+          if [[ "$VER" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "version=$VER" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping cleanup-next: sync branch '$HEAD_REF' is not a stable SemVer release."
+            echo "version=" >> "$GITHUB_OUTPUT"
+          fi
 
-      - uses: dream-num/release-actions/sync-public-sdk@v1
+      - if: steps.parse-version.outputs.version != ''
+        uses: dream-num/release-actions/sync-public-sdk@v1
         with:
           mode: cleanup-next
           version: ${{ steps.parse-version.outputs.version }}
