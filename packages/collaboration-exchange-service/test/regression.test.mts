@@ -318,7 +318,7 @@ describe("legacy formats, CSV export, and dynamic array regression", () => {
     expect(beforeAutoSnapshot.changesets).toHaveLength(1);
     await expectDynamicArrayExport(3);
 
-    // 2. At auto-snapshot (rev 3, changesets.length = 0 fast-path): requires FormulaCalculationMode.FORCED.
+    // 2. At auto-snapshot (rev 3, changesets.length = 0 fast-path): export stored snapshot directly.
     await commit(2, { 0: { 0: { v: 4 } } });
     await vi.waitFor(
       async () => {
@@ -342,6 +342,72 @@ describe("legacy formats, CSV export, and dynamic array regression", () => {
     expect(afterAutoSnapshot.snapshot.rev).toBe(3);
     expect(afterAutoSnapshot.changesets).toHaveLength(1);
     await expectDynamicArrayExport(2);
+  });
+
+  it("recalculates stale and uncached Sheet XLSX formulas on import into a collaborative Unit", async () => {
+    const host = createHost();
+    const fixtureBytes = await readFile(new URL("./fixtures/stale-formulas.xlsx", import.meta.url));
+    const sourceSheet = openWorkbook(fixtureBytes).worksheetAt(0);
+    expect(sourceSheet?.cell("A1").value).toBe(10);
+    expect(sourceSheet?.cell("B1").value).toBe(999);
+    expect(sourceSheet?.cell("C1").value).toBeNull();
+    expect(sourceSheet?.cell("D1").value).toBe(777);
+    expect(sourceSheet?.cell("D2").value).toBe(888);
+
+    const fileID = await storeUpload(host.fileService, fixtureBytes, "stale-formulas.xlsx");
+
+    const importTask = await waitForTerminal(
+      host.service,
+      await host.service.createImportTask({ type: UniverType.UNIVER_SHEET, outputType: 1, fileID }, alice)
+    );
+    expect(importTask.status).toBe("done");
+    if (importTask.status !== "done" || importTask.kind !== "import" || importTask.result.outputType !== 1) {
+      throw new Error(`Expected Unit import result, got ${JSON.stringify(importTask)}`);
+    }
+
+    const loadData = await host.collabService.getUnitLoadDataWithBlocks(
+      { unitID: importTask.result.unitID, type: UniverType.UNIVER_SHEET, revision: 0 },
+      alice
+    );
+    const cellData: Record<string, Record<string, { f?: string; v?: unknown }>> = {};
+    for (const block of loadData.sheetBlocks) {
+      const parsed = JSON.parse(Buffer.from(block.data).toString("utf8")) as Record<
+        string,
+        Record<string, { f?: string; v?: unknown }>
+      >;
+      for (const [rowKey, cols] of Object.entries(parsed)) {
+        cellData[rowKey] = { ...cellData[rowKey], ...cols };
+      }
+    }
+    expect(Number(cellData["0"]?.["0"]?.v)).toBe(10);
+    expect(Number(cellData["0"]?.["1"]?.v)).toBe(30);
+    expect(Number(cellData["0"]?.["2"]?.v)).toBe(40);
+    expect(cellData["0"]?.["3"]?.f).toContain("SEQUENCE(2)");
+    expect(Number(cellData["0"]?.["3"]?.v)).toBe(1);
+    expect(Number(cellData["1"]?.["3"]?.v)).toBe(2);
+
+    const exportTask = await waitForTerminal(
+      host.service,
+      await host.service.createExportTask(
+        { type: UniverType.UNIVER_SHEET, unitID: importTask.result.unitID, format: "xlsx" },
+        alice
+      )
+    );
+    if (exportTask.status !== "done" || exportTask.kind !== "export") {
+      throw new Error(`Expected XLSX export result, got ${JSON.stringify(exportTask)}`);
+    }
+    const exportedBytes = await readFileBytes(host.fileService, exportTask.result.fileID, alice);
+    const sheet = openWorkbook(exportedBytes).worksheetAt(0);
+    expect(sheet).toBeDefined();
+    expect(sheet!.cell("A1").value).toBe(10);
+    expect(sheet!.cell("B1").value).toBe(30);
+    expect(sheet!.cell("C1").value).toBe(40);
+    const d1Formula = sheet!.cell("D1").formula();
+    expect(d1Formula).toMatchObject({ type: "array", isMaster: true, isDynamic: true });
+    expect(d1Formula?.range?.ref).toBe("D1:D2");
+    expect(d1Formula?.text).toContain("SEQUENCE(2)");
+    expect(sheet!.cell("D1").value).toBe(1);
+    expect(sheet!.cell("D2").value).toBe(2);
   });
 });
 

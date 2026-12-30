@@ -27,11 +27,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-comment-database-testkit
       '@univerjs-pro/collaboration-comment-service':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-comment-database-postgres:
     devDependencies:
@@ -42,14 +42,14 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-comment-database-testkit
       '@univerjs-pro/collaboration-comment-service':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs-pro/collaboration-database-postgres':
         specifier: workspace:*
         version: link:../collaboration-database-postgres
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -64,11 +64,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-comment-database-testkit
       '@univerjs-pro/collaboration-comment-service':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-database-memory:
     devDependencies:
@@ -76,11 +76,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-database-testkit
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-database-postgres:
     dependencies:
@@ -95,11 +95,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-database-testkit
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -120,11 +120,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-database-testkit
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -142,11 +142,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-database-testkit
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-exchange-endpoint:
     devDependencies:
@@ -163,17 +163,17 @@ importers:
         specifier: workspace:*
         version: link:../collaboration-file-service
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs-pro/collaboration-transport-node':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs-pro/exchange-node':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-exchange-service:
     devDependencies:
@@ -187,17 +187,17 @@ importers:
         specifier: workspace:*
         version: link:../collaboration-file-service
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs-pro/exchange-node':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       ooxml-inspector:
-        specifier: ^0.3.1
-        version: 0.3.1
+        specifier: ^0.5.0
+        version: 0.5.0
 
   packages/collaboration-file-blob-local:
     devDependencies:
@@ -277,11 +277,11 @@ importers:
         specifier: workspace:*
         version: link:../collaboration-file-service
       '@univerjs-pro/collaboration-transport-node':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-file-memory:
     devDependencies:
@@ -298,8 +298,8 @@ importers:
   packages/collaboration-file-service:
     devDependencies:
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-history-database-memory:
     devDependencies:
@@ -307,11 +307,11 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-history-database-testkit
       '@univerjs-pro/collaboration-history-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-history-database-postgres:
     devDependencies:
@@ -325,8 +325,8 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-history-database-testkit
       '@univerjs-pro/collaboration-history-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -347,26 +347,26 @@ importers:
         specifier: workspace:*
         version: link:../../testkits/collaboration-history-database-testkit
       '@univerjs-pro/collaboration-history-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   packages/collaboration-worktree-database-memory:
     dependencies:
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs-pro/collaboration-worktree-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
     devDependencies:
       '@univerjs-pro/collaboration-worktree-database-testkit':
         specifier: workspace:*
@@ -385,17 +385,17 @@ importers:
         specifier: workspace:*
         version: link:../collaboration-database-postgres
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs-pro/collaboration-worktree-database-testkit':
         specifier: workspace:*
         version: link:../../testkits/collaboration-worktree-database-testkit
       '@univerjs-pro/collaboration-worktree-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       pg:
         specifier: ^8.16.0
         version: 8.23.1
@@ -403,14 +403,14 @@ importers:
   packages/collaboration-worktree-database-sqlite:
     dependencies:
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs-pro/collaboration-worktree-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       libsql:
         specifier: ^0.5.29
         version: 0.5.29
@@ -426,11 +426,11 @@ importers:
         version: 4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.3.5(@types/node@24.19.2))
     devDependencies:
       '@univerjs-pro/collaboration-comment-service':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   testkits/collaboration-database-testkit:
     dependencies:
@@ -439,11 +439,11 @@ importers:
         version: 4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.3.5(@types/node@24.19.2))
     devDependencies:
       '@univerjs-pro/collaboration-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   testkits/collaboration-file-blob-testkit:
     dependencies:
@@ -472,11 +472,11 @@ importers:
         version: 4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.3.5(@types/node@24.19.2))
     devDependencies:
       '@univerjs-pro/collaboration-history-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
 
   testkits/collaboration-worktree-database-testkit:
     dependencies:
@@ -484,11 +484,11 @@ importers:
         specifier: workspace:*
         version: link:../collaboration-database-testkit
       '@univerjs-pro/collaboration-worktree-service':
-        specifier: 1.7.0
-        version: 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
       '@univerjs/protocol':
-        specifier: 1.7.0
-        version: 1.7.0
+        specifier: 1.8.0-alpha.0
+        version: 1.8.0-alpha.0
       vitest:
         specifier: '>=4.1.0'
         version: 4.1.12(@types/node@24.19.2)(@vitest/coverage-v8@4.1.12)(vite@8.3.5(@types/node@24.19.2))
@@ -684,28 +684,32 @@ packages:
   '@neon-rs/load@0.0.4':
     resolution: {integrity: sha512-kTPhdZyTQxB+2wpiRcFWrDcejc4JI6tkPuS7UZCG4l6Zvc5kU/gGQ/ozvHTh1XR5tS+UlfAfGuPajjzQjCiHCw==}
 
-  '@ooxml-inspector/drawingml@0.3.1':
-    resolution: {integrity: sha512-4T5ONc5CPXBmEQh79V1aten1X7Z7/CWo+CF4C9tWEvRCER+1vfsHXdTuSa5/3NjA8fsVhZcbzwE+dKETUQ0tWA==}
+  '@ooxml-inspector/docx@0.5.0':
+    resolution: {integrity: sha512-RTKsKB83Wo7NxqAOYvkhvYJqkyUzoqhPkLzjFTflLhoEwx+icMJrvnj6WP+Dc6g5nVyMdDWBkfXibgdFTyF06Q==}
     engines: {node: '>=20'}
 
-  '@ooxml-inspector/formula@0.3.1':
-    resolution: {integrity: sha512-664/hzNAW3FDazMdMr5XibL+SsCdREHoffSqx+VdykjEjQJBTGF/gk7r5Wl/zDkF9PZEKJmMSbgdz17HDkH5eg==}
+  '@ooxml-inspector/drawingml@0.5.0':
+    resolution: {integrity: sha512-nip1s+VYMUVXxyq34dxKFXI62ymNcnDye+RzYziaGHTa9RMNNPKoiNdOOa6bb57ocKsO0QKCdevJeFygtta4VQ==}
     engines: {node: '>=20'}
 
-  '@ooxml-inspector/opc@0.3.1':
-    resolution: {integrity: sha512-u3jrsUx2n4XTwZkYWObAfHV19oKo786ij+2rGbBy9cjkbolOWHfJNuLsKJYEbbWIE/K7V9amP8pjRrHQvnPY6A==}
+  '@ooxml-inspector/formula@0.5.0':
+    resolution: {integrity: sha512-aqmxvCJfOuDT4tn3gopQBDw7sg5g6NWsrp7GNNdp8fi4VUMJGll4wGAC+cNaZnP6ptYO5nX9L44eMwb4K+lpZw==}
     engines: {node: '>=20'}
 
-  '@ooxml-inspector/pptx@0.3.1':
-    resolution: {integrity: sha512-ztVEjuFPA81zgs/FyTNZkqnr3tqSY8l6C1U9zzQ3blqtuuffnLrcWAlvbHulH0mH5fohl3v47FHvyJGTiNIuTg==}
+  '@ooxml-inspector/opc@0.5.0':
+    resolution: {integrity: sha512-HYnLokdO/mBHoI1aIdMkR+xipH5ZbkV6QAu+NsV9sNjzSyTDD/e/vdcrv3qrmRAmZ9PpB7TJL+PCplEsuNc25g==}
     engines: {node: '>=20'}
 
-  '@ooxml-inspector/xlsx@0.3.1':
-    resolution: {integrity: sha512-IdhKXIhcg2BbtjqdOhDgDq47XwasUSoTNsKPl0JXEjeKxnwMxazjSylyIhhGP1D4w3pe5TyE/O70vszyQaRo+Q==}
+  '@ooxml-inspector/pptx@0.5.0':
+    resolution: {integrity: sha512-LTlQ28+vcJuPQgak3HiIQsx3VSJx1Yt9LFjEf3vO0vsyB6hKlzGiEUZoS0KC279KuaDLNRrmrwz3iMtmb/PZGQ==}
     engines: {node: '>=20'}
 
-  '@ooxml-inspector/xml@0.3.1':
-    resolution: {integrity: sha512-tWpBVSSvqkL3LZde+EbPAO8Zhjf3Qb4FaaIWTbO3gW0pwyxVK9jyeni5B/CRKg5HsjD40Pnz2yE1KYVmpJCexg==}
+  '@ooxml-inspector/xlsx@0.5.0':
+    resolution: {integrity: sha512-TybiJYkdmz4Zy+Ak8kYM4LT+ecAQYjVUOlznI/WvrR9id3RBvAA05UzOPneM0Zdag8mNj2J+SiD4X8+CeybN2Q==}
+    engines: {node: '>=20'}
+
+  '@ooxml-inspector/xml@0.5.0':
+    resolution: {integrity: sha512-TJ4zsldKcvgf1DfWy0l2MCU6yABpWCaEC315BnV5bUQFgVyAJ0NFRyXWAaXXAFojlELowGMbCzwOjwRtkicBxg==}
     engines: {node: '>=20'}
 
   '@oxc-project/types@0.156.0':
@@ -879,89 +883,89 @@ packages:
   '@types/pg@8.23.1':
     resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
 
-  '@univerjs-pro/bases-dashboard@1.7.0':
-    resolution: {integrity: sha512-4cdvTN5V128JoXbitQs08cCTZEL9vYgkK+jau/K8EnMjV3d8nPxeGEv2iwdoDohXALsiJWDqqBcAQIZPLcIddw==}
+  '@univerjs-pro/bases-dashboard@1.8.0-alpha.0':
+    resolution: {integrity: sha512-J/V+Ftt69NBSTTjn0AR2WFlciNYgyu1HWruNgmTirMMHu3SY3phEFPTmCS0N1rfLdBeWaH1AAz1OcPOseV9djg==}
 
-  '@univerjs-pro/bases-thread-comment@1.7.0':
-    resolution: {integrity: sha512-GYj96RP3//w15Z2Ifo+d2RpSrkxAB2fjR0bRS8p1677A5l2ap/rrwOhwC81j346cH5wUt0fTF+Q6s1CtoQ5Kjw==}
+  '@univerjs-pro/bases-thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-+U7C5ifNS4GQED7H7FuFDPGIgkXSRKwrgVDMHa2vBMDrAip6TkChea8qy9/Vl+G0kFF7PEpvER8qa31qF5N4dA==}
 
-  '@univerjs-pro/bases@1.7.0':
-    resolution: {integrity: sha512-iFzazm75jnuyntZPZcy1p5oTx20968cJv0/NhUVeAmHBzHCaWDC8LVcenpZQiVPAEYTmTLaGA1eeQe4vGaCy7A==}
+  '@univerjs-pro/bases@1.8.0-alpha.0':
+    resolution: {integrity: sha512-nmb5Y58JvPOXnD9dt13st4+UvJdWuXTxyiYNSNRLLgUtFQMtURGc4jhlEEZL4jB1XJoVlru/4czS6apBqd7X+A==}
 
-  '@univerjs-pro/boards-chart@1.7.0':
-    resolution: {integrity: sha512-fNX/UrFa4ZxW2xVtsuXWuQfOOeJ/0oJYxKKFKGGvlPxJsLt+W6sHpGFqb4Iwg72pu1YIBHS3YgS2p+FKZLx1BA==}
+  '@univerjs-pro/boards-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-szPMr5Vfg8h2z7Onj29Q/AbDtyrYu/K5YxQ1hCighLJeBhm+qHyNY/5P8UN8eLU6d6UKm2irdPsoeH3ghhBvAg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/boards-mind@1.7.0':
-    resolution: {integrity: sha512-pvTP4mQQA1iT8bUp0NXW2QrgMmgFLehh9cdeCY/TyxupYXA+murFLW0avA/UtjSW/0YSkkcArnj5l8fMlg+xAg==}
+  '@univerjs-pro/boards-mind@1.8.0-alpha.0':
+    resolution: {integrity: sha512-j00sw3GNAimHNaN6Xz8+HEk2VMDtXnYLVAzNbtmC5SQYdhKJcozovmjqG01mNtr703ObzXd6MOKbkMIK9wxzXA==}
 
-  '@univerjs-pro/boards-table@1.7.0':
-    resolution: {integrity: sha512-PRFcODnOmJk4crlS34cZCEIMd+NCL7RSi8yKAEOLJ7VNtQ2QIkbwoVYF+myCPrvwIqnfx2e/S6NFhq8i7iHfbA==}
+  '@univerjs-pro/boards-table@1.8.0-alpha.0':
+    resolution: {integrity: sha512-vHxZiGYqmr1cVMtpqP3T6LFRqRzpXLpBHeV2FB2+fpCg66MFEiTXEww5qDEWmrc9IJTmKEZgEf/QxdYke8/SuA==}
 
-  '@univerjs-pro/boards-thread-comment@1.7.0':
-    resolution: {integrity: sha512-Vu3/EpmnAOY2h1NIj3r2RrTw14pNZI1fI2/hAQfwn14RVUKbQ9L6rAd+ZS3UPJAVpNqCcLDAnXjeKFqcz5v10A==}
+  '@univerjs-pro/boards-thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-0UUkNWHtbo0Oc4cVLjBiOjuzS7Q/VIsTnQ/hRNK402b8LLtWiFMqqEbqnIIvTG3G5DL560GWNMZZ3tQfO9yE0A==}
 
-  '@univerjs-pro/boards@1.7.0':
-    resolution: {integrity: sha512-ZWEu0TaP/oNJorppvarYSOwCWoAfDEBuCG6fosrY3KTZC2FnO2DEJwnXAFTG2+W6LtERAJne/106cM8xUahBRw==}
+  '@univerjs-pro/boards@1.8.0-alpha.0':
+    resolution: {integrity: sha512-TweO0LWPOivhze7uJX2H64c4xrvgt6ApkRk5/peBxEFI3GsiJ0BxppeebiBY//eIWCfmDGOWXWpPXhuQNMpdrQ==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/collaboration-comment-service@1.7.0':
-    resolution: {integrity: sha512-/RTqfBSTTKnjGVFYigkrg+Y6si5Qzcz/A1U51wh8ODhD2Zgn9blkpCFb83yKDyxWdDi11C6H8R+biKxcGc7/Aw==}
+  '@univerjs-pro/collaboration-comment-service@1.8.0-alpha.0':
+    resolution: {integrity: sha512-6y974RyHu7MNLJxZ/k/qjKfc3AcTfZo9wCmdgmEpLNx53H3ejrrGGIyN/nSHcMYJuTa48zafJ0+tf5w06fzRBQ==}
 
-  '@univerjs-pro/collaboration-history-service@1.7.0':
-    resolution: {integrity: sha512-JKzkMQRwbUZ1uSYGx+c4ClnQE+oB1H68tmiK524zMZZWnqwfc3kG4hvPUFv8FRI7NFMXAAZ5lbwyQsQdblS6ug==}
+  '@univerjs-pro/collaboration-history-service@1.8.0-alpha.0':
+    resolution: {integrity: sha512-h6HA6AMBLVQAq5Ojx0qveAfa/cZ1fTeYdMqL5+8NSZxjMcNomuc2d77+pGKfZDnbYejDp8fTsYd0+C9GTtf68g==}
 
-  '@univerjs-pro/collaboration-service@1.7.0':
-    resolution: {integrity: sha512-QEvsZIJrIzBejbyivS3FjKoEVEahAkXkRCXDJlrPVn1CbznH98L5wsFsudx+7r9ZPk/IDTu1uPjJ/Hh63Os2eQ==}
+  '@univerjs-pro/collaboration-service@1.8.0-alpha.0':
+    resolution: {integrity: sha512-TId6shHuWXVatSwAGxLIbv44kamaRCPHOkzdoVACKoK30nehFNJujiVHg0WiKYgy1T+tWYmD1tPRmf5tlXZj2Q==}
 
-  '@univerjs-pro/collaboration-transport-node@1.7.0':
-    resolution: {integrity: sha512-xcCcphu3TssEYr3JOQiJjVo5jRTQyIsvopI2sgmUSnEa7BYSvYSKc3IR1HcxKAlWX9VnR2ZeS3a+wXt4qrNcNQ==}
+  '@univerjs-pro/collaboration-transport-node@1.8.0-alpha.0':
+    resolution: {integrity: sha512-h/7uYz31O/khWAQeP024eSypIMDh+Bc4oVv+tg0fo1zQg1Jtt7x1RqMtgUv6aNAQnTm1KV9x6SSDq54rBv3gxw==}
 
-  '@univerjs-pro/collaboration-worktree-service@1.7.0':
-    resolution: {integrity: sha512-2Jj2CPhzt35yLOLYvDm+ecN5OSF/X2sbSzWZNfjgXsvHSN94q9+JZ0r7K3XkPlAgc4u4LAk6ZLvG5Q94KeWvGQ==}
+  '@univerjs-pro/collaboration-worktree-service@1.8.0-alpha.0':
+    resolution: {integrity: sha512-6ECoCm3ZcpTCb/jK+LHZJ+l4sE+C/BBLym99tEyi2JC6mUTls6Szgg6VT6KB7T27Mj+MzrGzwL7PDmFDPC6O6w==}
 
-  '@univerjs-pro/collaboration@1.7.0':
-    resolution: {integrity: sha512-XbJPklQ1rpU+4eC3nFxxtIKkA59hMLeHc1TAY5xN8u4vz1kMe5F0qsBzJbkVTCFaOkfpFEuAYEIt7djmxi0Aeg==}
+  '@univerjs-pro/collaboration@1.8.0-alpha.0':
+    resolution: {integrity: sha512-1f07h0NafhZ27MhG3RwNv4vKsdDSiJJmoeEOatXtJiKgRe8hOA/eIxRzI89otTUqUY4zkKtxZSN0FDcZJ4pHww==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/docs-callout@1.7.0':
-    resolution: {integrity: sha512-3le+nDVNIYm7aI79ksHTthBFcMPfjFyrf/gBlJO1PaBGuTzku3+NWxRbLrsCFGStp+w0sHYzj4U7Ioh/ST9afg==}
+  '@univerjs-pro/docs-callout@1.8.0-alpha.0':
+    resolution: {integrity: sha512-IWWtzDjPTSEDIZNITi0J3wIizzMzO+Jw/vf4InPHndNUa1nzWBZXbf7UaMn5o6KHlamWsqn3hqR7EvpSA1OxaQ==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/docs-chart@1.7.0':
-    resolution: {integrity: sha512-cOd2eVlUGbEu6Af3ahqDLuGD+rGDVjaoo+NqNx5KFrXVh1AGdHFkLC8CW/31JelwvKPwREIti4fIP8NdMCMVLw==}
+  '@univerjs-pro/docs-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-o9bjB9qLh4XzCIcDYLDQbj8+mVSuejXAillxbAoJ68HLgQgYY0yKy6q+I93hCxkf57WEHwy+X8RyM2Js6vfaQg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/docs-code@1.7.0':
-    resolution: {integrity: sha512-+HTiRnfcjrck7p92gIQ9piFL14WW6ePrdHviJB1CeD/+2a6gP4WKRgGbJjt1LFszo6OilqsuwRIiDqgJcKuEpg==}
+  '@univerjs-pro/docs-code@1.8.0-alpha.0':
+    resolution: {integrity: sha512-L0IhqgAxe3bv2R/FMLHG/U7Wa0smPami72Qu8zeQ8sBySZ+QalyHlEi/9T+VX6AlBq8r/7Au+B58RTsn2D1VPw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/docs-latex@1.7.0':
-    resolution: {integrity: sha512-v8y9uVDvul0fctbghCT3k2M9k9ZGn9vHfQxfDpt7LN/Ps9ishFg8WAc2swvLXp6Armrw39LukgfHHrd9u9NbwQ==}
+  '@univerjs-pro/docs-latex@1.8.0-alpha.0':
+    resolution: {integrity: sha512-5l/0tGx8Gb153HHdQjT3oXgAP0/UpPNKWLFUUAFDWzEfLre5iViWrZWYB+IOl3lqqN7gHfygm14FtipZf49tHA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/docs-shape@1.7.0':
-    resolution: {integrity: sha512-vSR4qVn5TZ0VKPEFl45ofHOJRU61JXrF576X6z4liCUBJ7PrMVE4iCCWFpjM0CeAmKeRC7V24XHzGW3vRnJzpw==}
+  '@univerjs-pro/docs-shape@1.8.0-alpha.0':
+    resolution: {integrity: sha512-VP8EHC8vsNFh9JR4vwT61e1A/zEidNFfJXoe3FutXy3K1/2ocNZ6Od8O7uY0ac0vovPRsIQEgGnFB1GKllBVUw==}
 
-  '@univerjs-pro/docs-table@1.7.0':
-    resolution: {integrity: sha512-t2An55tmoohUbdsDVC8JHRuX+JSMZqIoo/lDdJJTbXVZFXol8MJ2jJUFHj9Vo83PaUg1YBQkScGdTW5Xg8PDNQ==}
+  '@univerjs-pro/docs-table@1.8.0-alpha.0':
+    resolution: {integrity: sha512-uSmfZjzyM0oGk39nMl3jPovzhCvCPVQkDhYKOPwph7mhTGT+G/HEIs0ZDTZfnNm3amFQBi4OKR8ISIL9VOtWOA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/embed@1.7.0':
-    resolution: {integrity: sha512-1tmoPbWCDsSY6ixDL+LLcYQ2eQFRAGcIzv/8PZnSMzs6DJ2rAmVzC+aNc4UZF0wuplMPdzdwuSLPLvYytK/VcQ==}
+  '@univerjs-pro/embed@1.8.0-alpha.0':
+    resolution: {integrity: sha512-aGJqT/q8kQLPP2SLajgv07AU/9P3o2L4KnY6ob5NHYAcqPFS5wrgLclmYEFYuDImzk74LXeiC8Jne6NQdSd8IQ==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/engine-chart@1.7.0':
-    resolution: {integrity: sha512-ij0JIY66Ae3qYZkikNVagyO2+EUUZD4PWJGbUpF6uXz9Y/wM8CRmx5VQE4u7u+WSomRVe6wFEXJmxH+dF9BgHg==}
+  '@univerjs-pro/engine-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-VFLC1XUZEtXgKXB2qRcKKcrJ440kIC+jI2eL6ZW7BrZCoyfRI1jtYmkIsQF/8i3Rglfp4wxQzNexcJdUdyF6Dw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
@@ -1007,271 +1011,271 @@ packages:
   '@univerjs-pro/engine-formula-rust-binding@1.4.0':
     resolution: {integrity: sha512-HxbdA3GtW+5tVjb3HxKWrOFzx7E5FtgPsIXsZ8Wk19UZKdAtJVmOzoJT4VyJJ/akrD+ggyY7id5gA/RcqMhelQ==}
 
-  '@univerjs-pro/engine-formula-rust@1.7.0':
-    resolution: {integrity: sha512-wiCn+gA3F/9NDDjCMNdtDrlOGZ2k2pUGt76ws/0O3iAATtIZWfZiIL2MZ40womb9tfVMtB8rbDgMJQqOqRCzRQ==}
+  '@univerjs-pro/engine-formula-rust@1.8.0-alpha.0':
+    resolution: {integrity: sha512-Rz3Xkik0A38toVmKZ9vUU708YctiWVis62BPaXV8Kwmx8VTiv3gMhhJXagHvMyK3Iv1cqy08rkBMAZGiJRr2mw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/engine-formula@1.7.0':
-    resolution: {integrity: sha512-JCMq8XTTF0HA4okfgbZCUH7lDd4fhb47Gfmmx0hUuS0AHnmMrWH0FvwI/oCuIlBSmYnQ+OFwMqGGA8JO5N7BdA==}
+  '@univerjs-pro/engine-formula@1.8.0-alpha.0':
+    resolution: {integrity: sha512-tAA8dfIX7B/ZZA5DSfpxErT8VsK1CJ5p9FQHXSkWDQkohiuDo4FzWXv23NKeKj9PfPy79/Uj/IqS2CyuWCoUzQ==}
 
-  '@univerjs-pro/engine-pivot@1.7.0':
-    resolution: {integrity: sha512-l/sMhs8eA3Otc3f+xZc4RwLZsvMoZ687rVqwnUvNCEmUX/tTNkn8pz4VlSvUjPpQDSs7lk7hi5ldbJzXewg+bQ==}
+  '@univerjs-pro/engine-pivot@1.8.0-alpha.0':
+    resolution: {integrity: sha512-1zTjv10L8cejxrp72IfxRPqQ+ww3bnNv1syb65ZQ7oiYKwixY5PWBxfJBPy8AT6DcoqHNp3YZaFxvYPEF0YqBA==}
 
-  '@univerjs-pro/engine-shape@1.7.0':
-    resolution: {integrity: sha512-djtPrVpPQo86UdjNp3vFcevJuZWdAoQoiSZYu4MXzkjmp8t2a06NxgKQDOeNg0OzY5oDIrDJat8NwlABR+ufvg==}
+  '@univerjs-pro/engine-shape@1.8.0-alpha.0':
+    resolution: {integrity: sha512-NH5waz3eekGduikfhNfrPQ8LgRzWcx4BueVHTnTK7BDR2lPfz1+DO9LYsh32PCYHeF9AROE7VBjfOJaFACBlzg==}
 
-  '@univerjs-pro/exchange-node-binding-darwin-arm64@1.4.0':
-    resolution: {integrity: sha512-Jm1zvycUUklLANKidkyS1IrtgJVWQ4CdgN1wl6gwsrjMHrTBwMKp54UIammHGmqA1ty3T1Ipzoobju/5Fz/pXw==}
+  '@univerjs-pro/exchange-node-binding-darwin-arm64@1.5.0-alpha.0':
+    resolution: {integrity: sha512-huLBYLGVUT7kCr/oOGJwZcysQCN+tqOTmmZlO0qxVXw4K9zzRgRykJRDoSTxF8WlFptdaplXQjegmlQI025V9g==}
     cpu: [arm64]
     os: [darwin]
 
-  '@univerjs-pro/exchange-node-binding-darwin-x64@1.4.0':
-    resolution: {integrity: sha512-MTOv12xoV8nxra/gmXJ5rsbhdmMvlqQZAb5NLlhRN5MlO6/glg5mR7H3Xu4rdACpiJGThCC3Ijp9JWymmtDhPA==}
+  '@univerjs-pro/exchange-node-binding-darwin-x64@1.5.0-alpha.0':
+    resolution: {integrity: sha512-aBkMqb0jzJr3LF8TeukdBsjEdGo4Pcr6PlElmg69OJFt2qQ9jbSEcp2PDJP3xxz3VTONHcoPZQJpW/PKy3VeeQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@univerjs-pro/exchange-node-binding-linux-arm64-gnu@1.4.0':
-    resolution: {integrity: sha512-5Okrdc455ZgGXoCjld+LT7DMJRsrY/xfbtyEHnicQb0GuZVvwo7PuWawYTnakA8WIKnE/nl/WG0uLu3xdROkiA==}
+  '@univerjs-pro/exchange-node-binding-linux-arm64-gnu@1.5.0-alpha.0':
+    resolution: {integrity: sha512-dlJ0iZNTqmdpCIsvshy6hGT1GU6o199NuAQSKplzzAB7mwe1w0f/n24TFsiSI35KKB8lkDb5gseV8onbYaGslA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@univerjs-pro/exchange-node-binding-linux-arm64-musl@1.4.0':
-    resolution: {integrity: sha512-63koyOSn2Xv2AWJxk387hD39XTNftC3q8GMsKB/3ljsc5UK0vxhMeDIP7GLY2WTJ26xbA3+9fr0Sa0ztv6Qkdw==}
+  '@univerjs-pro/exchange-node-binding-linux-arm64-musl@1.5.0-alpha.0':
+    resolution: {integrity: sha512-hQ46N0Dfbzt11PFhxA7+F1VgQItfpx39s8qDmMa+TCivsxzMuX7JEAWaTe5//fUd4KCOdM1oq8oXxHQsc1BYrw==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@univerjs-pro/exchange-node-binding-linux-x64-gnu@1.4.0':
-    resolution: {integrity: sha512-nNUuERqpKdioF11fdOg6FqjUv3Tx9IVuKniiKkOWpSw/LE3vYSVH/2cm2dttYaNKc7cNttbwjI8YpWN70nTx0w==}
+  '@univerjs-pro/exchange-node-binding-linux-x64-gnu@1.5.0-alpha.0':
+    resolution: {integrity: sha512-ippl1dej7htcIaft1wCIrm231OIqaT3Xd+3mbNEdRkj8enZS4slega1MI08sABkVmlD1hOlz2ULi8r8DmQeoJQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@univerjs-pro/exchange-node-binding-linux-x64-musl@1.4.0':
-    resolution: {integrity: sha512-kVfR+9/iv0KDNfvR/6ayfb1jjtpQvzCTgjc18liGzW0LXJuAectnxd4/DZ8hva/3wHosZHQUMhdwZb9MfTvuGg==}
+  '@univerjs-pro/exchange-node-binding-linux-x64-musl@1.5.0-alpha.0':
+    resolution: {integrity: sha512-Fq9E+KZZAx7GnF2I07EVlr0O0oyAZD3G9S1TIT6L5xCCT0bx4ceqjrpyIYmjAVKqBog+28D/PY1FRN+22rUQSQ==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@univerjs-pro/exchange-node-binding-win32-x64-msvc@1.4.0':
-    resolution: {integrity: sha512-JgOVTEpbjuLa08SHvhrTorEnoDBbseKPTthNK4ryKkYM+xr/trb6kQIovAb9kLtW/X1fKnTH9XcqFOFcad8nMA==}
+  '@univerjs-pro/exchange-node-binding-win32-x64-msvc@1.5.0-alpha.0':
+    resolution: {integrity: sha512-X170A0VuLYGtm5Hzpo+J2mTmgp8sKrEzCcaS9a9cV4S6qIDVhSohkpFAH4UjPVHN6qhNS7G4Kp4wmTItPVISug==}
     cpu: [x64]
     os: [win32]
 
-  '@univerjs-pro/exchange-node-binding@1.4.0':
-    resolution: {integrity: sha512-Pft0l470xDX5K3kYCdvOL9unFjr7eJ+/LDEaLmSmGciPBZkEhTBMGEYEDiCRunQd6cvA1QGvh0kOTngOPx4+NQ==}
+  '@univerjs-pro/exchange-node-binding@1.5.0-alpha.0':
+    resolution: {integrity: sha512-iDz+HLbKMaqyBHJmygWcbQTPgDahebT+yspgxsKoJcv4EXX2/C9fi6xx/X2NDfely/XKPMFIaKo5wqzqc2uT8A==}
 
-  '@univerjs-pro/exchange-node@1.7.0':
-    resolution: {integrity: sha512-v6K+bVku/8T+LTqceR521z17yZDZX8xNluDVyV1HthKBgw0FzMl3M0/TQItbOWrEghcPAQ7RaR9Uq81xT0LQKg==}
+  '@univerjs-pro/exchange-node@1.8.0-alpha.0':
+    resolution: {integrity: sha512-dTHcG98zoo5E3vubMJDLEvfFQRHnKJgENF3vDE9Ai9+UW17RzHmMN0qPpWwOBnkKDwryVbP0JiUacoMPSmYg/g==}
     peerDependencies:
       '@univerjs-pro/exchange-pdf-node-binding': ~1.2.0
     peerDependenciesMeta:
       '@univerjs-pro/exchange-pdf-node-binding':
         optional: true
 
-  '@univerjs-pro/ink@1.7.0':
-    resolution: {integrity: sha512-0kTgnhQyEi0KcVVWglP5MT0hlPWoM/yfVi7kkzKXtor2SnwZcfupfiE6ibHZW8UakSkKbOAMdVsnQWvsDpxs2w==}
+  '@univerjs-pro/ink@1.8.0-alpha.0':
+    resolution: {integrity: sha512-pX0BxQRWW4n0U+pNf7jp21/usSR0vrElrgGllLzSWs0lzGbyjJmZgbEcQ1jgmk618jCLI9XtS62T33/sFoy6og==}
 
-  '@univerjs-pro/license@1.7.0':
-    resolution: {integrity: sha512-fbCio2+JdXl7A0LLdnWjxwjxboxuJDbFoTzkAmfGT/UZSz/fXCr9zR42Hz+88g2LiaMsZbUTdVAur2Q352kD2g==}
+  '@univerjs-pro/license@1.8.0-alpha.0':
+    resolution: {integrity: sha512-eTBDp3/Cd8h3LyVHy3BrAO2PvoH+xIRMwNJea9vgfEj2phY0diLmZ2QvR2h1OMMDA6lMJL+R3Sety1Tzu0GwMA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/pdfs@1.7.0':
-    resolution: {integrity: sha512-47kGYz039LHHbGYhA7rt8y5825fiL/ip1X3UHfj1caCKkoRHBBPQzYwjCuDjr733z+Qp05KqRB4NV3ULFAUh9g==}
+  '@univerjs-pro/pdfs@1.8.0-alpha.0':
+    resolution: {integrity: sha512-gJvG//2tr2ee/MjjrmQPDa/2tYlvhGwF2FWJMOWFcbIZ6ms8P0U23oIIvVgqOXW7Vw8yuHt9QPtJUXy8NVZpqg==}
 
-  '@univerjs-pro/pivot-cache@1.7.0':
-    resolution: {integrity: sha512-A/ineku3WQ4kE5I6WG2f+OTKd+MA9/BegK/dkxNx9U2bQfCz7sUCGmveeGWRSzSDLovioKjz9aqX2xfQMfh93w==}
+  '@univerjs-pro/pivot-cache@1.8.0-alpha.0':
+    resolution: {integrity: sha512-GwsOd/tm8ifCRQRT7XbR8p/VWCV8tJlubh3Hms9GLtuO1Z7hZbYtMDLTGPErCmSz6z9C3eD1pZxetRrJy6LcNg==}
     peerDependencies:
-      '@univerjs-pro/engine-pivot': 1.7.0
-      '@univerjs-pro/resources': 1.7.0
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0
+      '@univerjs-pro/resources': 1.8.0-alpha.0
 
-  '@univerjs-pro/pivot-chart@1.7.0':
-    resolution: {integrity: sha512-QFpf2Zkp9/dvg8eV3i9yQsfF2LEhE1A/upjEuYxfF+fvP73l9V18orzvyzlJjhdNaQ4pIjftXoY2J6D7Csk9cA==}
-    peerDependencies:
-      rxjs: '>=7.0.0'
-
-  '@univerjs-pro/resources@1.7.0':
-    resolution: {integrity: sha512-W6ZMixbu5FyulYFts4Fd8HrVc1y12V/S37XnZx5P1ISym7OWyUjrfP+b4EPK3nB7WVXP+kkYrgsYlO3/nsCO/Q==}
+  '@univerjs-pro/pivot-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-KgDMrbs+ek6RaEBOGlfr5KHA7sQn7okzGqV3gUw8DSelp1E8znbHxOx7qv8FwZpYOEHklRLkte6K7fk7llR3JA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/shape-editor@1.7.0':
-    resolution: {integrity: sha512-KtQ6ZlqqgT37R9yzDUzc2EjD3PSbl62DWs62cf4RyN1wrOtEse29+glTsBLK4AxOiq0J7EowC3dAWaENCLsKGw==}
+  '@univerjs-pro/resources@1.8.0-alpha.0':
+    resolution: {integrity: sha512-7dIXv9WYBAd9AvG9zoLlb018v/1mWk+FinBdfauAqdafDIBfAvRdzE89xZfVEMACwt5rDsY5OJR5GziVuFI8Zg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-chart@1.7.0':
-    resolution: {integrity: sha512-WYdGgE3D6jK50OoeTF6KOF7uu3NOstRJb/VIyr2ezSufOUXmUqyFM2CUOn7Kk/cNv3gRcK1UCu8tRE/LSHLAag==}
+  '@univerjs-pro/shape-editor@1.8.0-alpha.0':
+    resolution: {integrity: sha512-lXYksJdw9l+VtnQe8FYnyqcb5llKhI79v67rZIxaUCg2wGtxerHPt8QLUU5RySoIoFBIUgyAKGRW+wKPe4BYcw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-filter-view@1.7.0':
-    resolution: {integrity: sha512-YKJlRHhOa6j0ZoOFMXbXs6Hxb6IAzS11ZrerC0GjzgWEdh/KmGUyyVQ65/wwrk132hSTpmVHVCzyICtFKWTLrw==}
-
-  '@univerjs-pro/sheets-outline@1.7.0':
-    resolution: {integrity: sha512-i82AeNWNsr2SB9LyyraTYQRbMmdgTHF7vGpWodP+LFHm7Y9CESmOdZzBCsihrKXdvJbjXOzh8MPD1z1yHrQAjg==}
+  '@univerjs-pro/sheets-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-psNWbAhNyZgMJKxSqCN1OzgEKYrOFZRlWhwIa1t/shASvXPTRgZ/1VWkpFV+BCVmIB9QGYF841g9n2aoOXtYFA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-pivot-chart@1.7.0':
-    resolution: {integrity: sha512-keEWGRnwDDnwm0+/iqbJDbvIHRhEagcDeZaSBEO8bJwbcVA61leKGOIdD1tpYuQjXuPM16a4+lx9Btc4QJYqbw==}
+  '@univerjs-pro/sheets-filter-view@1.8.0-alpha.0':
+    resolution: {integrity: sha512-2zozU939DGnK9TxRvHsFJYJ/HA1fdj7yEcl1b3noCASAF8AUqpIDl021LJtmBTLvSur85UgeLu73p+SN/E/SCQ==}
+
+  '@univerjs-pro/sheets-outline@1.8.0-alpha.0':
+    resolution: {integrity: sha512-C/xA2/Yh8ibnMkOdaSLTbJ47IhvOLylPORLF+nA8V24XEVNVG72AE8w4lyntMh8BRv1niP8m5+Oz9TEsF4r8pw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-pivot@1.7.0':
-    resolution: {integrity: sha512-h9Voe1o7MRWmGio+u+Ki6LYexXgNOARu+xhFA0mfnztkFNNK6eughBfUFYe/6Chaf8dF8ZvYpoSxGXepXG5WAQ==}
+  '@univerjs-pro/sheets-pivot-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-LEg+P6EO7BpoS7nDVqjsg6MPn/Jdg1/u7n5A5/c9Kt+Olg2WSxxLQwo2i7h1nbhLPT2/d8rg1g1akexvKsCqhw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-shape@1.7.0':
-    resolution: {integrity: sha512-lgsjnSmqYAk8RlrLGFJb9aWNaML5CY0bMVksC8gUo2CJUZnYhi8Eagnm9//43HH3VUyZBlYYre40swpI+jwEGw==}
-
-  '@univerjs-pro/sheets-slicer@1.7.0':
-    resolution: {integrity: sha512-aF2nAseU78FoI9aFvGrBAIdLH4aqP3DP2666NJpAeVH5BnUjxSpVHJIKgzOxrBKJQoWz2U3DL4E8jkBPsogQvg==}
+  '@univerjs-pro/sheets-pivot@1.8.0-alpha.0':
+    resolution: {integrity: sha512-F9RAhkYH2I9KDRi0sYhV6HPAsTeu6oX+2QCvFJQQd+leQYMW7l9mwN5jpptbFSFi+IcrvaEI+O+7Zq6JBgYFOg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/sheets-sparkline@1.7.0':
-    resolution: {integrity: sha512-d5iFpgPXHT69ZWM4QdK7dU9gxiW7ode7gAB28rvmEgchwQs5TIldyPKkqTtltIi70YSUfZZaaktIV/ednvMIGQ==}
+  '@univerjs-pro/sheets-shape@1.8.0-alpha.0':
+    resolution: {integrity: sha512-InDxsa6lmJTOfK6JL1DrBgr7ahJ/FQV/U03mCCB+FZohf60cqwP0iKXuYtF8Xd/IehDp19xbdOg2szre2F//2g==}
+
+  '@univerjs-pro/sheets-slicer@1.8.0-alpha.0':
+    resolution: {integrity: sha512-F3oU3tZwCm4I7homVeYCQSkEbbkWnEsF8wWROAdxJBjqWL7h6faCPa4WiU1v9Y/DQCWsxG8euQZzj+BzKHTeVg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/slicer@1.7.0':
-    resolution: {integrity: sha512-mHNvkwaNW5Ouod40HChNmLp/PuzCW2Q9BTq14HODyFf9Nx6AUPZ0y/WtCR53pydL6aQB4uJhEQDcy/98hdGoRA==}
-
-  '@univerjs-pro/slides-chart@1.7.0':
-    resolution: {integrity: sha512-5JW6aoCg/dbjjEbKqYBrk4AuP2Hu++C4fUasXfW83010QoS11GoH82gEx4qeB+GVqNGFKwtfXCttZtwqQ8CzqA==}
+  '@univerjs-pro/sheets-sparkline@1.8.0-alpha.0':
+    resolution: {integrity: sha512-KN7NrYmoEhNr5Gt1DUIgBp7cG2BOG175yt+7jMpkNiLbX5JdLspHBVZyv6V/sxz4/hV8ESaKToZ+otFT8Szx2Q==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/slides-table@1.7.0':
-    resolution: {integrity: sha512-+X5wwIDt63UFMPzFgFKxShXPfIXZYlHQXCf7dxuKTgYgxYvo4v9LNtyLdqWacE8Xb52X+Cd4t3J7Ree862mjIQ==}
+  '@univerjs-pro/slicer@1.8.0-alpha.0':
+    resolution: {integrity: sha512-yhyVMCOHQFsWszBqjsadNiSmkfkUVlAgtJoQlP1snU2zMtlODrpzstNT3PnubJicFa2S5xiENHnaWRJL7K6AtQ==}
 
-  '@univerjs-pro/slides-thread-comment@1.7.0':
-    resolution: {integrity: sha512-Jyq2wTMPZl0vD30YDguTYhapIx8fr144yqs97Ku/l3IJqRhR+xR/2O2+BwCanuHU8+RAVxgRxIDaOq8m1Fb78A==}
-
-  '@univerjs-pro/slides@1.7.0':
-    resolution: {integrity: sha512-8Gefgv23CJHOU10kBPsztyyG7Fgm/anb5c+/XixwPTwrLG1caACGlI6fH8JOjvC9+n2HpUmIzQYa2n2YRFXtQQ==}
+  '@univerjs-pro/slides-chart@1.8.0-alpha.0':
+    resolution: {integrity: sha512-A6x06ijqLuIKhLG3o5+Nr8E6g1vWedqAgXWomijhD7ypnCuR6kIhgUqEw1P/lTZ6VHuyQCJDT6oAgoXzzkLVsg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs-pro/thread-comment-resource@1.7.0':
-    resolution: {integrity: sha512-kyPBArT/Hlrx1Nru/gNZvPOyjsVt1AIwI/VC4oDeMOEfZTSwhJbSJSyedn0WhLKY+kmzXz5Z6zsSRn/3qWKZxw==}
+  '@univerjs-pro/slides-table@1.8.0-alpha.0':
+    resolution: {integrity: sha512-huXVqWFCWZIbQtunIlqG6SEqQlWsHO0TE942sbghrefZxVWq9Jtp9L+UBAOBZ878mR6+P7+zvpezeKfdtcoCMQ==}
 
-  '@univerjs/core@1.7.0':
-    resolution: {integrity: sha512-4z0f8j0JvYkJdQA0sTGH6+j1Qj05SEoXxikMwzhqWlqBIj9ZzB+sXASc509nL88maSScGbx4OJh1/Vnal0ssUw==}
+  '@univerjs-pro/slides-thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-cZsduso7SBkEV0yv2fd2lN5nLNbWGUCkX71kEUuLOWrb7j0iRE+/Q/5ZMnjq6t6ZfMlK/MKxEOg+RV0sk+Y6kA==}
+
+  '@univerjs-pro/slides@1.8.0-alpha.0':
+    resolution: {integrity: sha512-z60c51c2BISKZz9DkAyevdqzBrDli1H8kealBvMNspscBwFiPzi9NYgUL1HiCy4o60Z9Eh/UTb2egpVzcb8LIQ==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/data-validation@1.7.0':
-    resolution: {integrity: sha512-HK323GByINnTL1XapyjYJiPVA4VGTUCIlCBYP5LCv5ACT5r9gnVON9zCrTKRjHQzwCDBjZDu/pU/xPZMTStT/w==}
+  '@univerjs-pro/thread-comment-resource@1.8.0-alpha.0':
+    resolution: {integrity: sha512-9sSVWXBj/MbKEVy/2VGM5ntx5IFneVfyB/y7Ckw1bFp97Edp8DoTZdeaFhVSQQEPEfR3OTZsPi+0GYxkJ7ljSg==}
+
+  '@univerjs/core@1.8.0-alpha.0':
+    resolution: {integrity: sha512-HX4G5ZQRO4gePLcEj3N0gIgkX/WeBpLfXfApVY+MCMxs/NTtyCJZzoWIqCfZk0btYdQcPHKg5S72bg33OVf2TA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/docs-drawing@1.7.0':
-    resolution: {integrity: sha512-CCJ/hYgP0l9wlJ6X8KQVWkt7yeA2v4f/yD86DmocNSQsfc8c0aX//AMF3CNEfnsbnFzykhPBfGP7vbo2Vhsk5Q==}
-
-  '@univerjs/docs-hyper-link@1.7.0':
-    resolution: {integrity: sha512-3EE9+wfO2iVIgEV5TjUXB/0vXMWLEO2Te8FiBTcvT0BOeVRaIWGJH5S3d7EmEIfvay0/eZ5xLh8vOnW2+YDDqA==}
-
-  '@univerjs/docs-thread-comment@1.7.0':
-    resolution: {integrity: sha512-qTk9OavzXpn7X1Av1VPoqMQoTDojQ5AlYZhT+X39wrgmr8m+4QPGEOg/lWgTC7QTOMairR8tIuEDRMxASqLThg==}
-
-  '@univerjs/docs@1.7.0':
-    resolution: {integrity: sha512-2vEM3d+JZGXcMG2Q9ukXcqGTfGyezlybN7JTbfvNJ5rsEnlYbyui61GVLS9GGsNd19TlBNLSNFv5KxM8us2Ezg==}
+  '@univerjs/data-validation@1.8.0-alpha.0':
+    resolution: {integrity: sha512-5ofYBbems4K24sNBHjm6qGExirJSzsdXo1tK/z2mHvupf1nn19Let2H4j8Z/ZtJP/mRxuhGvMtbOWX36io0XVA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/drawing@1.7.0':
-    resolution: {integrity: sha512-5nD84oF8eLT2LU8GXUp7vymlglw48fD2Mwxvah26ygmGmClG4E2FoJ1ASL2CBUb/MKn0io8rGPOw1G5Z32C/ag==}
+  '@univerjs/docs-drawing@1.8.0-alpha.0':
+    resolution: {integrity: sha512-Bq8Gs+3eGHGJvaMbEhEUf5eGsLMT7zNkW4T3ArB5kWyVAdEiL8Hm1YWgtUxmN4AvRdj8eQ2rZS0Bk6iemDe0/w==}
+
+  '@univerjs/docs-hyper-link@1.8.0-alpha.0':
+    resolution: {integrity: sha512-oFhcrhG8JWBq1V0sRklUsK6D1XDNB+Q0VmkhMYJobZ5AvnnrVgjInahq+wQuRnjw67mNw4hhR/XbBklE1Qn5pQ==}
+
+  '@univerjs/docs-thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-v4mFKG+4PpGLwFKH6LcAIIR4wfwQYjHRBSXQrjt8g+dNicbwxA+qLpfoR+kXK9uTthcKBClwi/h8jRyLZLx3UQ==}
+
+  '@univerjs/docs@1.8.0-alpha.0':
+    resolution: {integrity: sha512-hHw8h/zvHdvNt3DWI1eY52ahmTxRmufdwU5BaRTDvAHu1VQXEuYDOv5/wCfwbtisBHaT0KH8YA16k1uwXdPRpg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/engine-formula@1.7.0':
-    resolution: {integrity: sha512-bWNb2IsUi1cITv5DY4jG7dgwOR2XsbigovuT9AfXkGuPS1MkiP4LBgQShGKezFvT67y1bYuiNJ4fh2UwNji1LA==}
+  '@univerjs/drawing@1.8.0-alpha.0':
+    resolution: {integrity: sha512-zBsf8oErsP8W9Yhh0nRXMTxFXPeGwWlIDZEeTTfcm7PkFOvYWtAHMG89OfFYbTfaaKEE7ltz6ZUMqkd5SdgmeA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/engine-render@1.7.0':
-    resolution: {integrity: sha512-84Apzg6xETZfxJAKISkEDhMTaBfwM00yt1Sf6xGcQGatxVCHs5cPwId3+V5eWpVxQL6gE4flLvUieS8hTP8PAg==}
+  '@univerjs/engine-formula@1.8.0-alpha.0':
+    resolution: {integrity: sha512-2uA0nNGkek1tDaktxoXzTV8oLF9SD29lGKSrtFUMl5mgGA3FR0kQh8tPByWkYuAdLHLEPcprhBrutfvIy6c75A==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/icons-svg@1.53.0':
-    resolution: {integrity: sha512-j4o+P7IaYfvSvQUmVTTmIFZI3zHAeOM+/4HQzfET0J5jfYLmTgGVxGtG7BNoJBAXAmlayypV+tW5kugA+TyKvw==}
-
-  '@univerjs/network@1.7.0':
-    resolution: {integrity: sha512-Kcvj7kW3IaIhOh7h6hrx3RZAuiqrQfJJpfum4dY8BTgyXcCYuaJaksFyg2Q2lFtyZ2ObHhGzEVqfuvGFR7hezw==}
+  '@univerjs/engine-render@1.8.0-alpha.0':
+    resolution: {integrity: sha512-uZHn+OXzzRWEwVZCAGHe9d7MwTGUzkbMI5PHgiP4sHwkDRi44/RJGW0YyKRkfqJxUEdD47WQaAl3J11JICkueg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/protocol@1.7.0':
-    resolution: {integrity: sha512-xMi2sGwLTuLqpTpMr/V+x46wzxnh/2hHuY3j0I6NhYFgDw2H634ocHyyNKw3AEpsycjVewFICkqcwn7rggBu7A==}
+  '@univerjs/icons-svg@1.54.0':
+    resolution: {integrity: sha512-92qqaib7dlvUHDgJxKSETHmFhQ+fOoOFlIPfnzFdgErcUpkasgTTXGr0nYjxyBhHODX4HIPWYZJE6ZHRpzpYxQ==}
 
-  '@univerjs/rpc@1.7.0':
-    resolution: {integrity: sha512-dZwXK0HFW/qtMdwmuEO6IjLplnIloYEQ9R4RcfDrs8zqqt3KeJT1KR4AkpQyw2IdeKF6xFhr4mUrsUW54mErYw==}
+  '@univerjs/network@1.8.0-alpha.0':
+    resolution: {integrity: sha512-xxMMSTROsNp2R3OrZePXxhcr9PV7ap0ac9+6D8SAKPLnv1gn4Z4asJAJDuia4Q/hcNUwZepTRq6WmZZMiuGTjg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-conditional-formatting@1.7.0':
-    resolution: {integrity: sha512-VFPsvdgWP/RRAsaXhUOaB6Q6+Y4uxYz4HosCwPNMdh/bc08k0rQf3C86XntdTsW5KtGDvPRVt7dG+dpja2RWhg==}
+  '@univerjs/protocol@1.8.0-alpha.0':
+    resolution: {integrity: sha512-ucS0dYle9cDughSXjUsF5iUiDdOGNuztssXYhQwlPt4qO3Vg72pVNctLrDwnDIOd5scXQWgGVm+i8ZdC3ONYRQ==}
+
+  '@univerjs/rpc@1.8.0-alpha.0':
+    resolution: {integrity: sha512-XXiTgiJlkKTir0Ro7Oa8ePYQMQ8WOyKQ3yK9ny34ZoP7SYRTunOrpFn0yEj4udZaliD2yJ8vm+E92h2SWcBB7A==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-drawing@1.7.0':
-    resolution: {integrity: sha512-FWjcuPydepP4tqH89PbDUsGNBLUMF++JwiFts3tJ0yefw9744xEk4o60trzfQaSOHmh5npOae3uVz9t+ihF1Tg==}
-
-  '@univerjs/sheets-filter@1.7.0':
-    resolution: {integrity: sha512-mp7pm9/7x3Z+YgyxIUdqyUKYkOAaDadu9RxovJH/bbqYTor2ugZgkVjjP+QLVx1+wr0VcH2NLF9/Y0sRIbJARA==}
+  '@univerjs/sheets-conditional-formatting@1.8.0-alpha.0':
+    resolution: {integrity: sha512-VX1JTQywDJbs0dmkF2DFLXPTOp0KPR15gN3R3R+r480YP4PW7wrACK9+4q8RZqbLN2NY0ePVQ3kdbBxjGBZd8Q==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-formula@1.7.0':
-    resolution: {integrity: sha512-rS0XfWje3OAYE5H42pxZzZV2FdVtcl3ABJBXat7mBi81lKaQk4dAIZDkKv+b2GPJTIYxGj/7FMUhh6fLQ8Z3mw==}
+  '@univerjs/sheets-drawing@1.8.0-alpha.0':
+    resolution: {integrity: sha512-4TeyT6junaXMKNY3RrL4+504VaUaQEbhrYH0KocPtoJ4yWWf/eOj8jWUtBkev2pQIEN7LcVdytEJONwP7Xs4xQ==}
+
+  '@univerjs/sheets-filter@1.8.0-alpha.0':
+    resolution: {integrity: sha512-55IJbAGOvhxvntLh65pFckG5jRHIk6Y/0ea60CSztdfp4GDytsJBJEo8GPhIef7X6+GMqVw/2ql6tkHf1umqKQ==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-hyper-link@1.7.0':
-    resolution: {integrity: sha512-uUgwxVnZNPXQEUyzJUp/mXNMQ5X/pkTERHzfFmEiLsb6vjanTpbxqQSz7bm2hrXzZG/82kMDHyC4xEnYgHUKtw==}
+  '@univerjs/sheets-formula@1.8.0-alpha.0':
+    resolution: {integrity: sha512-LOR9ArfyeMGmr90FMFyBca1kTvPe7s6qKWBLIBE8EdYv5K9PY39iekLFBCqj1VscgwjYcN2rhwBuJtFK4VewPA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-note@1.7.0':
-    resolution: {integrity: sha512-4+nqp6mnme2yDFtbRt3zmYwABHBNpCQjYv6cxlunNwvBjbKauWkOBW2v6xnSMYNdOOF1gcAkWjz8CaQ7qo4KyQ==}
+  '@univerjs/sheets-hyper-link@1.8.0-alpha.0':
+    resolution: {integrity: sha512-vZrVL3YEH+7KDxMZH4BQ2nKSo+PnY9wYgBW58WB7dpG02XGuaAix7ALQdSrGKcesmR9iC/7zaT9zOPnVOV7Qhg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-numfmt@1.7.0':
-    resolution: {integrity: sha512-jANr9gWDbXstHhq2p9tfBa9ggPa1cf4ynpXV0sMyJVuyM9Xv+erRLKkP8X9p3UN0+/0bGL7CLiF9XHlCOZJVyQ==}
+  '@univerjs/sheets-note@1.8.0-alpha.0':
+    resolution: {integrity: sha512-ggHT1XyI0b1Ew1PfmDHc4vUYe2Ci7IDCCYz9Kx5q3VioMhqokQqxA0J/bWCFEnzg152EDeOGywQ9axKQyLNHXA==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-sort@1.7.0':
-    resolution: {integrity: sha512-1J1ZQNs+IM6MnlFdkhVbk6UyUtQXBZ6DyEmHZ+UbnrX57TSkCzPO1tsFMAlv88VET07vjTIRYRs8fH6YZ8sogw==}
-
-  '@univerjs/sheets-table@1.7.0':
-    resolution: {integrity: sha512-YWToLnii4Jbc7n7HRM6qwAt4Ob0u7UYWzeAbCGKfVvFUKyr+i2zqqCuOXxs9+drsTHwA8xZQxxs/hJxiwFrKEA==}
+  '@univerjs/sheets-numfmt@1.8.0-alpha.0':
+    resolution: {integrity: sha512-HF9OQKHYh/kHLvs5G+InWoRUJ8d9KQFoc1zhywzj8576DXePzSZnN9uomyUGSWt7MCkaYT+qVDOPx8B1d8zIwg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets-thread-comment@1.7.0':
-    resolution: {integrity: sha512-eyzIMq+eQgdvdfNv0OCgZrCpr60siN0udAIKbUqG+UNJbMLAX4GI2YudHL7MCBNJirDbY9I3OTlz66PzoU4nGg==}
+  '@univerjs/sheets-sort@1.8.0-alpha.0':
+    resolution: {integrity: sha512-sOkRa7o9+yiVW9z8nzKc0optoVYSTGgKpcgJGcPUCW+PM80yhsgzEAoKOomuY0LYlwxP5oG92D6efNNFgTABwg==}
+
+  '@univerjs/sheets-table@1.8.0-alpha.0':
+    resolution: {integrity: sha512-UhwqTQSokdGk8dliTOfcYnW4tpEkXrBOL1hYSGDtqVC/128pphUTap0erj2LUERVtjsyjWd4Obb3cwRgLDNTjg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/sheets@1.7.0':
-    resolution: {integrity: sha512-a2JKZEyGx8VVjsk6Di+gKfo5v1NCoXWrkbsOJuqDqwIM0UXlJgIL9aUqFpQC//MXvln8ug9WaY96ielMN3rweA==}
+  '@univerjs/sheets-thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-Io6medAp9oaD1c6goLBUvIpMRO+wZSEZ5ioHURxrIi5pdR5diOoy0T7RpCB2vyBIl/kHEJKEuY9eDvUULu81xg==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
-  '@univerjs/themes@1.7.0':
-    resolution: {integrity: sha512-ZOy8B4HAoFA3plNgmCsxbbEfAxe9+31tkVbzq1+GlxR5AwrnqP/jmsZPg8YURnEF5/fcWOpadIDAGWCPz3yc0w==}
+  '@univerjs/sheets@1.8.0-alpha.0':
+    resolution: {integrity: sha512-SxbwunmXOkm2hKcgYr5jweqDtw8uAydLL9k8ld3jfQqzG7knor8gwjpcqoymEyNfs+DyrScbct4pQo5OZMac6g==}
+    peerDependencies:
+      rxjs: '>=7.0.0'
 
-  '@univerjs/thread-comment@1.7.0':
-    resolution: {integrity: sha512-Z7AtZxOpCIDGtcR+Dnq4QdHbp56TUpF1iT7ZVZc0bcxlx3tud9k+a8ByTCARUpxE3cLJzlyUNPeW+8aYILqQvg==}
+  '@univerjs/themes@1.8.0-alpha.0':
+    resolution: {integrity: sha512-XFYEmYwqhzAW9SNbg/+jwZ09pVl+4VSnIWQe0gGkqn9GzIC/4jGjzfTUuiQP9FRUokvDktQdU7CeObXJJxDn0g==}
+
+  '@univerjs/thread-comment@1.8.0-alpha.0':
+    resolution: {integrity: sha512-7GywqDvKwXkWM0TVzYDf63sLTqPyspmANWGfyuiHFfiWLZoMv5NJV/CfElWRw5QAnRVlSMPoBSwUD6+AjomrQw==}
     peerDependencies:
       rxjs: '>=7.0.0'
 
@@ -1422,6 +1426,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
+  fzstd@0.1.1:
+    resolution: {integrity: sha512-dkuVSOKKwh3eas5VkJy1AW1vFpet8TA/fGmVA5krThl8YcOVE/8ZIoEA1+U1vEn5ckxxhLirSdY837azmbaNHA==}
+
   get-caller-file@2.0.5:
     resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
     engines: {node: 6.* || 8.* || >= 10.*}
@@ -1571,8 +1578,8 @@ packages:
     resolution: {integrity: sha512-XrsrhT5sybtKI6wakr2SPOlGZWWYbUXZ7a0jT8/QOeAPau+1X/bSegNe5YR75oJmEZQbKningirmGOEJCIk61Q==}
     engines: {node: '>=12.20.0'}
 
-  ooxml-inspector@0.3.1:
-    resolution: {integrity: sha512-xtk3GbeaqhF9nCnV+Xu6GskXTQmXFtuSMV3OAyzNfi4ffjYRYep/clBtptO3fOkaMCRr4Dvr5PTjKzthVUhZgA==}
+  ooxml-inspector@0.5.0:
+    resolution: {integrity: sha512-1+/T9NGg6H5HaAW/bMftQ0ikjeI2yqznbDB2oQ4Jyj78Pj8RuJCAzAHE0qREKrmeFd+adflYLM69SzI2nGohag==}
     engines: {node: '>=20'}
 
   ot-json1@1.0.2:
@@ -2143,32 +2150,38 @@ snapshots:
 
   '@neon-rs/load@0.0.4': {}
 
-  '@ooxml-inspector/drawingml@0.3.1':
+  '@ooxml-inspector/docx@0.5.0':
     dependencies:
-      '@ooxml-inspector/opc': 0.3.1
-      '@ooxml-inspector/xml': 0.3.1
+      '@ooxml-inspector/drawingml': 0.5.0
+      '@ooxml-inspector/opc': 0.5.0
+      '@ooxml-inspector/xml': 0.5.0
 
-  '@ooxml-inspector/formula@0.3.1': {}
-
-  '@ooxml-inspector/opc@0.3.1':
+  '@ooxml-inspector/drawingml@0.5.0':
     dependencies:
-      '@ooxml-inspector/xml': 0.3.1
+      '@ooxml-inspector/opc': 0.5.0
+      '@ooxml-inspector/xml': 0.5.0
+
+  '@ooxml-inspector/formula@0.5.0': {}
+
+  '@ooxml-inspector/opc@0.5.0':
+    dependencies:
+      '@ooxml-inspector/xml': 0.5.0
       fflate: 0.8.4
 
-  '@ooxml-inspector/pptx@0.3.1':
+  '@ooxml-inspector/pptx@0.5.0':
     dependencies:
-      '@ooxml-inspector/drawingml': 0.3.1
-      '@ooxml-inspector/opc': 0.3.1
-      '@ooxml-inspector/xml': 0.3.1
+      '@ooxml-inspector/drawingml': 0.5.0
+      '@ooxml-inspector/opc': 0.5.0
+      '@ooxml-inspector/xml': 0.5.0
 
-  '@ooxml-inspector/xlsx@0.3.1':
+  '@ooxml-inspector/xlsx@0.5.0':
     dependencies:
-      '@ooxml-inspector/drawingml': 0.3.1
-      '@ooxml-inspector/formula': 0.3.1
-      '@ooxml-inspector/opc': 0.3.1
-      '@ooxml-inspector/xml': 0.3.1
+      '@ooxml-inspector/drawingml': 0.5.0
+      '@ooxml-inspector/formula': 0.5.0
+      '@ooxml-inspector/opc': 0.5.0
+      '@ooxml-inspector/xml': 0.5.0
 
-  '@ooxml-inspector/xml@0.3.1':
+  '@ooxml-inspector/xml@0.5.0':
     dependencies:
       saxes: 6.0.0
 
@@ -2295,312 +2308,313 @@ snapshots:
       pg-protocol: 1.16.1
       pg-types: 2.2.0
 
-  '@univerjs-pro/bases-dashboard@1.7.0':
+  '@univerjs-pro/bases-dashboard@1.8.0-alpha.0':
     dependencies:
-      '@univerjs-pro/bases': 1.7.0
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/shape-editor': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/bases': 1.8.0-alpha.0
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/shape-editor': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/bases-thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/bases-thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/bases': 1.7.0
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/bases': 1.8.0-alpha.0
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/bases@1.7.0':
+  '@univerjs-pro/bases@1.8.0-alpha.0':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/boards-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/boards-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/boards-mind@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/boards-mind@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/boards-table@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/boards-table@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides-table': 1.7.0
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides-table': 1.8.0-alpha.0
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/boards-thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/boards-thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/boards@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/boards@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/ink': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/ink': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/collaboration-comment-service@1.7.0':
+  '@univerjs-pro/collaboration-comment-service@1.8.0-alpha.0':
     dependencies:
-      '@univerjs-pro/collaboration-service': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/collaboration-service': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
+      '@univerjs/protocol': 1.8.0-alpha.0
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/collaboration-history-service@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/collaboration-history-service@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/collaboration': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/collaboration-service': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/collaboration': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/collaboration-service': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
+      '@univerjs/protocol': 1.8.0-alpha.0
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
       - rxjs
 
-  '@univerjs-pro/collaboration-service@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))':
+  '@univerjs-pro/collaboration-service@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))':
     dependencies:
-      '@univerjs-pro/bases': 1.7.0
-      '@univerjs-pro/bases-dashboard': 1.7.0
-      '@univerjs-pro/bases-thread-comment': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-mind': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-table': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-thread-comment': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/collaboration': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/docs-callout': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/docs-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/docs-code': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/docs-latex': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/docs-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/docs-table': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/embed': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-formula-rust': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/pdfs': 1.7.0
-      '@univerjs-pro/sheets-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-filter-view': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-outline': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot-chart': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-slicer': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-sparkline': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides-table': 1.7.0
-      '@univerjs-pro/slides-thread-comment': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/thread-comment-resource': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/data-validation': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs-drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs-hyper-link': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs-thread-comment': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-conditional-formatting': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-filter': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-hyper-link': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-note': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-sort': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-table': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-thread-comment': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/bases': 1.8.0-alpha.0
+      '@univerjs-pro/bases-dashboard': 1.8.0-alpha.0
+      '@univerjs-pro/bases-thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-mind': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-table': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/collaboration': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/docs-callout': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/docs-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/docs-code': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/docs-latex': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/docs-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/docs-table': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/embed': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-formula-rust': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/pdfs': 1.8.0-alpha.0
+      '@univerjs-pro/sheets-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-filter-view': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-outline': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot-chart': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-slicer': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-sparkline': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides-table': 1.8.0-alpha.0
+      '@univerjs-pro/slides-thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/thread-comment-resource': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/data-validation': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs-hyper-link': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs-thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-conditional-formatting': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-filter': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-hyper-link': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-note': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-sort': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-table': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/collaboration-transport-node@1.7.0':
+  '@univerjs-pro/collaboration-transport-node@1.8.0-alpha.0':
     dependencies:
       ws: 8.22.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@univerjs-pro/collaboration-worktree-service@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/collaboration-worktree-service@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/collaboration': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/collaboration-service': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/collaboration': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/collaboration-service': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
       - rxjs
 
-  '@univerjs-pro/collaboration@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/collaboration@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/bases': 1.7.0
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-mind': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/boards-table': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/pdfs': 1.7.0
-      '@univerjs-pro/sheets-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-filter-view': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-outline': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot-chart': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-slicer': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/slicer': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides-table': 1.7.0
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/data-validation': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-conditional-formatting': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-filter': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-hyper-link': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-note': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-table': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/bases': 1.8.0-alpha.0
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-mind': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/boards-table': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/pdfs': 1.8.0-alpha.0
+      '@univerjs-pro/sheets-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-filter-view': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-outline': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot-chart': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-slicer': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/slicer': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides-table': 1.8.0-alpha.0
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/data-validation': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-conditional-formatting': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-filter': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-hyper-link': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-note': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-table': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
       uuid: 14.0.3
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/docs-callout@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-callout@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/docs-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs-drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/docs-code@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-code@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/docs-latex@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-latex@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      fzstd: 0.1.1
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/docs-shape@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-shape@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs-drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/docs-table@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/docs-table@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/embed@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/embed@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/bases': 1.7.0
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/resources': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/bases': 1.8.0-alpha.0
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/resources': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/engine-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/engine-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/resources': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/resources': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
@@ -2636,330 +2650,330 @@ snapshots:
       '@univerjs-pro/engine-formula-rust-binding-linux-x64-musl': 1.4.0
       '@univerjs-pro/engine-formula-rust-binding-win32-x64-msvc': 1.4.0
 
-  '@univerjs-pro/engine-formula-rust@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/engine-formula-rust@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-formula': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
       '@univerjs-pro/engine-formula-rust-binding': 1.4.0
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-formula': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-formula': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/engine-formula@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/engine-formula@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/engine-pivot@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/engine-pivot@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/engine-shape@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/engine-shape@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/exchange-node-binding-darwin-arm64@1.4.0':
+  '@univerjs-pro/exchange-node-binding-darwin-arm64@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-darwin-x64@1.4.0':
+  '@univerjs-pro/exchange-node-binding-darwin-x64@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-linux-arm64-gnu@1.4.0':
+  '@univerjs-pro/exchange-node-binding-linux-arm64-gnu@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-linux-arm64-musl@1.4.0':
+  '@univerjs-pro/exchange-node-binding-linux-arm64-musl@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-linux-x64-gnu@1.4.0':
+  '@univerjs-pro/exchange-node-binding-linux-x64-gnu@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-linux-x64-musl@1.4.0':
+  '@univerjs-pro/exchange-node-binding-linux-x64-musl@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding-win32-x64-msvc@1.4.0':
+  '@univerjs-pro/exchange-node-binding-win32-x64-msvc@1.5.0-alpha.0':
     optional: true
 
-  '@univerjs-pro/exchange-node-binding@1.4.0':
+  '@univerjs-pro/exchange-node-binding@1.5.0-alpha.0':
     optionalDependencies:
-      '@univerjs-pro/exchange-node-binding-darwin-arm64': 1.4.0
-      '@univerjs-pro/exchange-node-binding-darwin-x64': 1.4.0
-      '@univerjs-pro/exchange-node-binding-linux-arm64-gnu': 1.4.0
-      '@univerjs-pro/exchange-node-binding-linux-arm64-musl': 1.4.0
-      '@univerjs-pro/exchange-node-binding-linux-x64-gnu': 1.4.0
-      '@univerjs-pro/exchange-node-binding-linux-x64-musl': 1.4.0
-      '@univerjs-pro/exchange-node-binding-win32-x64-msvc': 1.4.0
+      '@univerjs-pro/exchange-node-binding-darwin-arm64': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-darwin-x64': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-linux-arm64-gnu': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-linux-arm64-musl': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-linux-x64-gnu': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-linux-x64-musl': 1.5.0-alpha.0
+      '@univerjs-pro/exchange-node-binding-win32-x64-msvc': 1.5.0-alpha.0
 
-  '@univerjs-pro/exchange-node@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/exchange-node@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/boards': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/collaboration': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/exchange-node-binding': 1.4.0
-      '@univerjs-pro/pdfs': 1.7.0
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/boards': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/collaboration': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/exchange-node-binding': 1.5.0-alpha.0
+      '@univerjs-pro/pdfs': 1.8.0-alpha.0
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
       - rxjs
 
-  '@univerjs-pro/ink@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/ink@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/license@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/license@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/pdfs@1.7.0':
+  '@univerjs-pro/pdfs@1.8.0-alpha.0':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/pivot-cache@1.7.0(@univerjs-pro/engine-pivot@1.7.0(rxjs@7.8.2))(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))':
+  '@univerjs-pro/pivot-cache@1.8.0-alpha.0(@univerjs-pro/engine-pivot@1.8.0-alpha.0(rxjs@7.8.2))(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))':
     dependencies:
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/resources': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/resources': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/pivot-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/pivot-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/resources@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/network': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/network': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/shape-editor@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/shape-editor@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/sheets-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-numfmt': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-numfmt': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/sheets-filter-view@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-filter-view@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-filter': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-table': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-filter': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-table': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/sheets-outline@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-outline@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/sheets-pivot-chart@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-pivot-chart@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/pivot-cache': 1.7.0(@univerjs-pro/engine-pivot@1.7.0(rxjs@7.8.2))(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
-      '@univerjs-pro/pivot-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/pivot-cache': 1.8.0-alpha.0(@univerjs-pro/engine-pivot@1.8.0-alpha.0(rxjs@7.8.2))(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
+      '@univerjs-pro/pivot-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/sheets-pivot@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-pivot@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/pivot-cache': 1.7.0(@univerjs-pro/engine-pivot@1.7.0(rxjs@7.8.2))(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))
-      '@univerjs-pro/slicer': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-filter': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/pivot-cache': 1.8.0-alpha.0(@univerjs-pro/engine-pivot@1.8.0-alpha.0(rxjs@7.8.2))(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))
+      '@univerjs-pro/slicer': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-filter': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/sheets-shape@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-shape@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/sheets-slicer@1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-slicer@1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-pivot': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/sheets-pivot-chart': 1.7.0(@univerjs-pro/resources@1.7.0(rxjs@7.8.2))(rxjs@7.8.2)
-      '@univerjs-pro/slicer': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-conditional-formatting': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-table': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-pivot': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/sheets-pivot-chart': 1.8.0-alpha.0(@univerjs-pro/resources@1.8.0-alpha.0(rxjs@7.8.2))(rxjs@7.8.2)
+      '@univerjs-pro/slicer': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-conditional-formatting': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-table': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - '@univerjs-pro/resources'
       - react
 
-  '@univerjs-pro/sheets-sparkline@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/sheets-sparkline@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/slicer@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/slicer@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/icons-svg': 1.53.0
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/icons-svg': 1.54.0
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/slides-chart@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/slides-chart@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-chart': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-chart': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/slides-table@1.7.0':
+  '@univerjs-pro/slides-table@1.8.0-alpha.0':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/slides-thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/slides-thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/slides': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/slides': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs-pro/slides@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/slides@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/engine-shape': 1.7.0(rxjs@7.8.2)
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
+      '@univerjs-pro/engine-shape': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs-pro/thread-comment-resource@1.7.0(rxjs@7.8.2)':
+  '@univerjs-pro/thread-comment-resource@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs-pro/license': 1.7.0(rxjs@7.8.2)
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs-pro/license': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/core@1.7.0(rxjs@7.8.2)':
+  '@univerjs/core@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/themes': 1.7.0
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/themes': 1.8.0-alpha.0
       '@wendellhu/redi': 1.1.3
       kdbush: 4.1.0
       lodash-es: 4.18.1
@@ -2968,209 +2982,209 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@univerjs/data-validation@1.7.0(rxjs@7.8.2)':
+  '@univerjs/data-validation@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/docs-drawing@1.7.0(rxjs@7.8.2)':
+  '@univerjs/docs-drawing@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/docs-hyper-link@1.7.0(rxjs@7.8.2)':
+  '@univerjs/docs-hyper-link@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/docs-thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs/docs-thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/docs@1.7.0(rxjs@7.8.2)':
+  '@univerjs/docs@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/drawing@1.7.0(rxjs@7.8.2)':
+  '@univerjs/drawing@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/engine-formula@1.7.0(rxjs@7.8.2)':
+  '@univerjs/engine-formula@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
       decimal.js: 10.6.0
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/engine-render@1.7.0(rxjs@7.8.2)':
+  '@univerjs/engine-render@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/icons-svg': 1.53.0
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/icons-svg': 1.54.0
       franc-min: 6.2.0
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/icons-svg@1.53.0': {}
+  '@univerjs/icons-svg@1.54.0': {}
 
-  '@univerjs/network@1.7.0(rxjs@7.8.2)':
+  '@univerjs/network@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/protocol@1.7.0':
+  '@univerjs/protocol@1.8.0-alpha.0':
     dependencies:
       '@grpc/grpc-js': 1.14.7
 
-  '@univerjs/rpc@1.7.0(rxjs@7.8.2)':
+  '@univerjs/rpc@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-conditional-formatting@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-conditional-formatting@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/icons-svg': 1.53.0
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets-formula': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/icons-svg': 1.54.0
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets-formula': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-drawing@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-drawing@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/drawing': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/drawing': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/sheets-filter@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-filter@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-formula@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-formula@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-hyper-link@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-hyper-link@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/docs': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/docs': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-note@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-note@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-numfmt@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-numfmt@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-sort@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-sort@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
     transitivePeerDependencies:
       - react
       - rxjs
 
-  '@univerjs/sheets-table@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-table@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets-thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets-thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/sheets': 1.7.0(rxjs@7.8.2)
-      '@univerjs/thread-comment': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/sheets': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/thread-comment': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/sheets@1.7.0(rxjs@7.8.2)':
+  '@univerjs/sheets@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-formula': 1.7.0(rxjs@7.8.2)
-      '@univerjs/engine-render': 1.7.0(rxjs@7.8.2)
-      '@univerjs/protocol': 1.7.0
-      '@univerjs/rpc': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-formula': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/engine-render': 1.8.0-alpha.0(rxjs@7.8.2)
+      '@univerjs/protocol': 1.8.0-alpha.0
+      '@univerjs/rpc': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
 
-  '@univerjs/themes@1.7.0': {}
+  '@univerjs/themes@1.8.0-alpha.0': {}
 
-  '@univerjs/thread-comment@1.7.0(rxjs@7.8.2)':
+  '@univerjs/thread-comment@1.8.0-alpha.0(rxjs@7.8.2)':
     dependencies:
-      '@univerjs/core': 1.7.0(rxjs@7.8.2)
+      '@univerjs/core': 1.8.0-alpha.0(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - react
@@ -3308,6 +3322,8 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
+  fzstd@0.1.1: {}
+
   get-caller-file@2.0.5: {}
 
   has-flag@4.0.0: {}
@@ -3427,10 +3443,14 @@ snapshots:
 
   obug@2.2.1: {}
 
-  ooxml-inspector@0.3.1:
+  ooxml-inspector@0.5.0:
     dependencies:
-      '@ooxml-inspector/pptx': 0.3.1
-      '@ooxml-inspector/xlsx': 0.3.1
+      '@ooxml-inspector/docx': 0.5.0
+      '@ooxml-inspector/formula': 0.5.0
+      '@ooxml-inspector/opc': 0.5.0
+      '@ooxml-inspector/pptx': 0.5.0
+      '@ooxml-inspector/xlsx': 0.5.0
+      '@ooxml-inspector/xml': 0.5.0
 
   ot-json1@1.0.2:
     dependencies:

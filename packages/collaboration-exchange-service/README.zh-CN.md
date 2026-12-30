@@ -65,7 +65,7 @@ await collabService.dispose();
 | Board | — | `pptx` |
 | PDF | `pdf`（可选） | `pdf`（可选） |
 
-导入格式由上传文件名的后缀决定。导出 Sheet 时会自动重算公式，确保导出的文件包含动态数组溢出值。
+导入格式由上传文件名的后缀决定。Sheet XLSX 导入与 Sheet 导出（XLSX、CSV、TSV）的公式计算由 `@univerjs-pro/exchange-node` 内部决定，导出文件会自动包含动态数组溢出值，调用方无需配置计算模式。
 
 ### 启用 PDF Unit 支持（可选）
 

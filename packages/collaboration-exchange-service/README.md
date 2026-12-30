@@ -65,7 +65,7 @@ By default, the Service runs up to `concurrency: 2` conversions at once and queu
 | Board | — | `pptx` |
 | PDF | `pdf` (optional) | `pdf` (optional) |
 
-The uploaded file name extension selects the import format. Sheet exports recalculate formulas automatically so exported files include dynamic array spill values.
+The uploaded file name extension selects the import format. Formula calculation during Sheet XLSX imports and Sheet exports (XLSX, CSV, TSV) is managed internally by `@univerjs-pro/exchange-node`, so exported files include dynamic array spill values and callers do not configure a calculation mode.
 
 ### Enable PDF Unit support (optional)
 
