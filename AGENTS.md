@@ -11,21 +11,24 @@ closed-source Service and Endpoint packages. Whenever a public release is promot
 sync workflow replaces `packages/*` and `testkits/*` here with that release's source on a
 `sync/<version>` branch and opens a pull request against the target branch:
 
-- `main`: stable releases (`X.Y.Z`)
-- `next`: public prereleases (`X.Y.Z-alpha.*`, `X.Y.Z-beta.*`, `X.Y.Z-rc.*`)
+- `main`: the only long-lived branch, tracking public stable releases (`X.Y.Z`)
+- `next`: an ephemeral prerelease branch (`X.Y.Z-alpha.*`, `X.Y.Z-beta.*`, `X.Y.Z-rc.*`) created
+  automatically from `main` on the first public prerelease of a cycle and deleted automatically once
+  the corresponding stable release merges into `main`
 
-Both `main` and `next` are protected and only receive merges that passed CI; nothing is pushed to
-either branch directly.
+Both `main` and `next` (when present) enforce CI status checks and linear history; sync updates
+land via pull requests rather than direct pushes.
 
 Consequences:
 
 - Do not edit anything under `packages/*` or `testkits/*` here; the next sync overwrites it. Propose
   the change through an issue or pull request instead, see `CONTRIBUTING.md`.
-- The root files are maintained here: `README.md`, `README.zh-CN.md`, `AGENTS.md`, `CONTRIBUTING.md`,
-  `LICENSE`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json` and `.github/`. Because
-  `main` and `next` enforce linear history and evolve independently, root-file updates (such as
-  adding a new package row to `README.md` before a sync) must be applied to whichever branch will
-  receive that release (`next` before a prerelease, `main` before a stable release).
+- The root files are maintained on `main`: `README.md`, `README.zh-CN.md`, `AGENTS.md`,
+  `CONTRIBUTING.md`, `LICENSE`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json` and
+  `.github/`. Because `next` is created from `main` at the start of each prerelease cycle, root-file
+  updates (such as adding a new package row to `README.md`) land on `main` first; only if a new
+  package is added mid-cycle while `next` already exists should the same root-file update also be
+  applied to `next`.
 - Package names and versions match the SDK: every promoted SDK release has a matching state of
   `main` (stable) or `next` (prerelease) with the same version in every manifest. Closed-source SDK
   packages and `@univerjs/protocol` are exact version dependencies installed from the public npm
