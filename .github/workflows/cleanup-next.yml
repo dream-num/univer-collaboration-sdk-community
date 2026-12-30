@@ -1,0 +1,42 @@
+name: Cleanup Graduated Next Branch
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup-next:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      startsWith(github.event.pull_request.head.ref, 'sync/')
+    permissions:
+      contents: write
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - id: parse-version
+        name: Parse released version from sync branch
+        shell: bash
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: echo "version=${HEAD_REF#sync/}" >> "$GITHUB_OUTPUT"
+
+      - uses: dream-num/release-actions/sync-public-sdk@v1
+        with:
+          mode: cleanup-next
+          version: ${{ steps.parse-version.outputs.version }}
+          version-manifest: packages/collaboration-database-sqlite/package.json
+          version-package: "@univerjs-pro/collaboration-service"
+          token: ${{ github.token }}
