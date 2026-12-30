@@ -69,7 +69,6 @@ export function buildImportOptions(input: BuildImportOptionsInput): BufferImport
     result.files = { store };
   }
 
-  // Sheet XLSX import intentionally omits `formulaCalculation` to keep exchange-node's default FORCED.
   if (input.type === UniverType.UNIVER_SHEET && normalized?.sheet) {
     if (normalized.sheet.minSheetRowCount !== undefined) {
       result.minSheetRowCount = normalized.sheet.minSheetRowCount;
@@ -122,7 +121,6 @@ export function buildExportOptions(input: BuildExportOptionsInput): ExportOption
   }
 
   const isCsv = input.format === "csv" || input.format === "tsv";
-  // Sheet exports omit `formulaCalculation` to keep default FORCED (recalculating dynamic array spills).
   if (input.type === UniverType.UNIVER_SHEET && isCsv && normalized?.sheet?.csv?.sheetId) {
     result.csv = { worksheetId: normalized.sheet.csv.sheetId };
   } else if (input.type === UniverType.UNIVER_BASE) {
